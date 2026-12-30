@@ -88,25 +88,50 @@ function icon(name, viewBox, body, size = 48) {
 }
 
 export const SPRITES = [
+  // The game board's well, sunken into the card: only the inner shadow, drawn over the tiles
+  // (GameHudBuilder), so the tiles sit pressed into the frame. Transparent in the middle.
+  {
+    name: 'board_well', w: 60, h: 60,
+    style: 'border-radius:6px;background:transparent',
+    shadows: [
+      { inset: true, x: 0, y: 4, blur: 8, color: 'rgba(0,0,0,0.7)' },
+      { inset: true, x: 0, y: -1, blur: 0, color: 'rgba(255,255,255,0.08)' },
+    ],
+    slice: { l: 16, r: 16, t: 16, b: 16 },
+  },
+  // Bevel over each puzzle tile (BoardView/TileBevel): a light top edge, a darker bottom edge
+  // and a dark hairline, so tiles read as blocks with seams between them.
+  {
+    name: 'tile_bevel', w: 30, h: 30,
+    style: 'background:transparent',
+    shadows: [
+      { inset: true, x: 0, y: 0, blur: 0, spread: 1, color: 'rgba(13,15,18,0.3)' },
+      { inset: true, x: 0, y: 2, blur: 0, color: 'rgba(255,255,255,0.25)' },
+      { inset: true, x: 0, y: -3, blur: 0, color: 'rgba(23,50,92,0.25)' },
+    ],
+    slice: { l: 6, r: 6, t: 6, b: 6 },
+  },
+
   ...PRESSABLE.flatMap((c) => ['big', 'medium'].flatMap((z) => [button(c, z), button(c, z, true)])),
   button('grey', 'big'), button('grey', 'medium'),
 
   // White card: board frame (G2), streak card (G3), postcard grid (G5).
   {
     name: 'card_white', w: 120, h: 120,
-    style: `border:4px solid ${NAVY};border-radius:24px;background:#FFFFFF`,
+    style: `border:4px solid ${NAVY};border-radius:24px;background:linear-gradient(180deg,#FFFFFF,#F2F6FB)`,
     shadows: [
-      { inset: true, x: 0, y: -6, blur: 0, color: '#E3ECF5' },
-      { x: 0, y: 8, blur: 0, color: NAVY },
-      { x: 0, y: 18, blur: 24, color: 'rgba(23,50,92,0.35)' },
+      { inset: true, x: 0, y: -8, blur: 0, color: '#D6E1EE' },
+      { x: 0, y: 10, blur: 0, color: NAVY },
+      { x: 0, y: 22, blur: 26, color: 'rgba(23,50,92,0.4)' },
     ],
     slice: { l: 28, r: 28, t: 28, b: 28 },
   },
   // Navy panel: next-map progress bar (G5).
   {
     name: 'panel_navy', w: 120, h: 82,
-    style: `border:4px solid ${NAVY};border-radius:22px;background:${NAVY}`,
+    style: `border:4px solid ${NAVY};border-radius:22px;background:linear-gradient(180deg,#22447A,${NAVY})`,
     shadows: [
+      { inset: true, x: 0, y: 2, blur: 0, color: 'rgba(255,255,255,0.15)' },
       { x: 0, y: 8, blur: 0, color: '#0E2240' },
       { x: 0, y: 16, blur: 20, color: 'rgba(23,50,92,0.35)' },
     ],
@@ -249,7 +274,10 @@ export const SPRITES = [
   {
     name: 'card_mini', w: 60, h: 60,
     style: `border:3px solid ${NAVY};border-radius:10px;background:#FFFFFF`,
-    shadows: [{ x: 0, y: 4, blur: 0, color: NAVY }],
+    shadows: [
+      { inset: true, x: 0, y: -3, blur: 0, color: '#E3ECF5' },
+      { x: 0, y: 5, blur: 0, color: NAVY },
+    ],
     slice: { l: 13, r: 13, t: 13, b: 13 },
   },
   ...[['card_dashed_red', '#FF6F6F', '#FFF1EF'], ['card_dashed_grey', '#B9C8D8', '#F3F7FB']].map(([name, line, bg]) => ({

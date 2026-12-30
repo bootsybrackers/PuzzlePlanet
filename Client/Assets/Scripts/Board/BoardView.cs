@@ -31,6 +31,11 @@ namespace PuzzleParty.Board
         [SerializeField] private ChainSystem chainSystem;
         [SerializeField] private IceSystem iceSystem;
 
+        [Header("Kit")]
+        [Tooltip("The kit's tile_bevel sprite, drawn over every tile.")]
+        [SerializeField] private Sprite tileBevel;
+        private Sprite tileBevelSprite; // tileBevel scaled to this level's tile size
+
         // Dynamic tile sizing
         private int tilePixelWidth;
         private int tilePixelHeight;
@@ -68,6 +73,7 @@ namespace PuzzleParty.Board
             desiredTileWorldHeight = boardWorldSize.y / rows;
 
             iceSystem.SetGridInfo(transform, cols, rows, desiredTileWorldWidth, desiredTileWorldHeight);
+            tileBevelSprite = TileBevel.MakeSprite(tileBevel, LocalUnitsPerDesignPx(cols));
 
             Texture2D tex = level.LevelSprite.texture;
             Texture2D newTex = TileFactory.ResizeTexture(tex, TileFactory.TEXTURE_WIDTH, TileFactory.TEXTURE_HEIGHT);
@@ -87,6 +93,7 @@ namespace PuzzleParty.Board
                         int displayRow = i + 1;  // Convert 0-indexed to 1-indexed
 
                         GameObject tileObj = TileFactory.CreateTile(newTex, tile.Column + 1, tile.Row + 1, displayCol, displayRow, tilePixelWidth, tilePixelHeight, desiredTileWorldWidth, desiredTileWorldHeight, cols, rows, transform);
+                        TileBevel.Attach(tileObj, tileBevelSprite);
                         string key = TileFactory.GetTileKey(tile.Row, tile.Column);
                         tileObjects[key] = tileObj;
 
@@ -94,6 +101,18 @@ namespace PuzzleParty.Board
                     }
                 }
             }
+        }
+
+        /// <summary>
+        /// Tile units (a tile sprite's local size) per design px of the 390-wide layout, so kit
+        /// overlays on tiles keep their design thickness on any grid.
+        /// </summary>
+        private float LocalUnitsPerDesignPx(int cols)
+        {
+            var rect = transform as RectTransform;
+            if (rect == null || rect.rect.width <= 0f) return 0f;
+            float boardDesignWidth = Mathf.Min(rect.rect.width, rect.rect.height * BoardAspect);
+            return desiredTileWorldWidth / (boardDesignWidth / cols);
         }
 
         /// <summary>
@@ -548,6 +567,7 @@ namespace PuzzleParty.Board
                             Texture2D resizedTex = TileFactory.ResizeTexture(tex, TileFactory.TEXTURE_WIDTH, TileFactory.TEXTURE_HEIGHT);
 
                             GameObject tileObj = TileFactory.CreateTile(resizedTex, tile.Column + 1, tile.Row + 1, displayCol, displayRow, tilePixelWidth, tilePixelHeight, desiredTileWorldWidth, desiredTileWorldHeight, level.Columns, level.Rows, transform);
+                            TileBevel.Attach(tileObj, tileBevelSprite);
 
                             // Add chain overlay if tile is locked
                             if (tile.IsLocked)

@@ -45,6 +45,8 @@ namespace PuzzleParty.EditorTools.UIKit
 
         private const int IntroSortingOrder = 30;
         private const int HudBarSortingOrder = 40;
+        // Above the tiles (10) and their bevels (11), below a lifted tile (15) and chains (19-20).
+        private const int WellShadowSortingOrder = 12;
         private const int IntroFxSortingOrder = 50;
         private const string OldBannerCanvas = "BannerCanvas";
 
@@ -126,6 +128,10 @@ namespace PuzzleParty.EditorTools.UIKit
                 imageSo.ApplyModifiedPropertiesWithoutUndo();
                 boardImage.enabled = false;
             }
+
+            var viewSo = new SerializedObject(board.GetComponent<BoardView>());
+            viewSo.FindProperty("tileBevel").objectReferenceValue = KitFactory.Sprite("tile_bevel");
+            viewSo.ApplyModifiedPropertiesWithoutUndo();
 
             var so = new SerializedObject(controller);
             so.FindProperty("uiElements.movesText").objectReferenceValue = moves;
@@ -259,6 +265,12 @@ namespace PuzzleParty.EditorTools.UIKit
 
             RectTransform area = KitFactory.Rect("BoardArea", frame);
             KitFactory.Stretch(area, FrameInset, FrameInset, FrameInset, FrameInset);
+
+            // The well's inner shadow, drawn over the tiles so they sit sunken into the card.
+            RectTransform wellShadow = KitFactory.Rect("WellShadow", frame);
+            KitFactory.Stretch(wellShadow, FrameInset, FrameInset, FrameInset, FrameInset);
+            KitFactory.KitImage(wellShadow, "board_well");
+            DrawAbove(wellShadow, WellShadowSortingOrder, raycasts: false);
             return area;
         }
 
