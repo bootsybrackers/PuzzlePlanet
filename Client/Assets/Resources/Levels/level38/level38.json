@@ -1,0 +1,22 @@
+{
+    "id": 38,
+    "rows": 5,
+    "columns": 3,
+    "moves": 45,
+    "holes": 2,
+    "name": "Beijing",
+    "game_mode": "slide",
+    "locked_tiles": [
+        {
+            "row": 0,
+            "column": 1
+        },
+        {
+            "row": 1,
+            "column": 1
+        }
+    ],
+    "ice_rows": [],
+    "country": "CN",
+    "fact": "The Forbidden City has around 980 buildings, and its roofs are covered in golden tiles!"
+}

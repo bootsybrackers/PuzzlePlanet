@@ -1,0 +1,13 @@
+{
+    "id": 40,
+    "rows": 6,
+    "columns": 4,
+    "moves": 90,
+    "holes": 2,
+    "name": "Bangkok",
+    "game_mode": "slide",
+    "locked_tiles": [],
+    "ice_rows": [],
+    "country": "TH",
+    "fact": "Wat Arun's tall spire is decorated with millions of pieces of colourful porcelain!"
+}

@@ -1,0 +1,270 @@
+{
+  "chapter": 7,
+  "name": "Middle Eastern Marvels",
+  "map_art_level": 5,
+  "country_names": {
+    "AE": "United Arab Emirates",
+    "QA": "Qatar",
+    "SA": "Saudi Arabia",
+    "OM": "Oman",
+    "JO": "Jordan",
+    "LB": "Lebanon",
+    "TR": "Türkiye",
+    "IL": "Israel",
+    "IQ": "Iraq",
+    "IR": "Iran",
+    "KW": "Kuwait"
+  },
+  "levels": [
+    {
+      "name": "Dubai",
+      "country": "AE",
+      "rows": 5,
+      "columns": 3,
+      "holes": 2,
+      "difficulty": "easy",
+      "subject": "the Burj Khalifa lit up above the glowing downtown skyline and the fountains",
+      "fact": "The Burj Khalifa is the tallest building in the world, about 828 metres high!",
+      "medium": "photo",
+      "view": "drone",
+      "time": "night",
+      "weather": "clear",
+      "moves": 60
+    },
+    {
+      "name": "Abu Dhabi",
+      "country": "AE",
+      "rows": 5,
+      "columns": 4,
+      "holes": 2,
+      "difficulty": "medium",
+      "subject": "the white marble courtyard of the Sheikh Zayed Grand Mosque with its domes, columns and reflecting pools",
+      "fact": "The Sheikh Zayed Grand Mosque has 82 white domes!",
+      "ice_rows": [
+        3,
+        4
+      ],
+      "medium": "watercolour",
+      "view": "street",
+      "time": "midday",
+      "weather": "clear",
+      "moves": 55
+    },
+    {
+      "name": "Doha",
+      "country": "QA",
+      "rows": 5,
+      "columns": 3,
+      "holes": 1,
+      "difficulty": "hard",
+      "subject": "the Doha skyline across the curved Corniche bay with traditional dhow boats",
+      "fact": "Doha's seafront promenade, the Corniche, curves along the bay for 7 km!",
+      "medium": "photo",
+      "view": "drone",
+      "time": "dusk",
+      "weather": "few_clouds",
+      "moves": 55
+    },
+    {
+      "name": "Riyadh",
+      "country": "SA",
+      "rows": 6,
+      "columns": 4,
+      "holes": 2,
+      "difficulty": "medium",
+      "subject": "the Kingdom Centre tower with its skybridge rising above the city",
+      "fact": "The Kingdom Centre in Riyadh has a skybridge at the top of its big arch!",
+      "locked_tiles": [
+        {
+          "row": 0,
+          "column": 1
+        },
+        {
+          "row": 2,
+          "column": 2
+        },
+        {
+          "row": 4,
+          "column": 1
+        }
+      ],
+      "medium": "vintage_poster",
+      "view": "helicopter",
+      "time": "sunrise",
+      "weather": "haze",
+      "moves": 105
+    },
+    {
+      "name": "Muscat",
+      "country": "OM",
+      "rows": 5,
+      "columns": 3,
+      "holes": 2,
+      "difficulty": "medium",
+      "subject": "the old harbour with forts on rocky mountains and white buildings along the shore",
+      "fact": "Muscat is surrounded by rugged mountains that reach right down to the sea!",
+      "ice_rows": [
+        0,
+        1
+      ],
+      "medium": "photo",
+      "view": "drone",
+      "time": "morning",
+      "weather": "few_clouds",
+      "moves": 55
+    },
+    {
+      "name": "Amman",
+      "country": "JO",
+      "rows": 4,
+      "columns": 3,
+      "holes": 1,
+      "difficulty": "medium",
+      "subject": "the Roman Theatre seen from its stone steps, the city's stone houses climbing the hills around it",
+      "fact": "Amman has a Roman theatre almost 2,000 years old with room for 6,000 people!",
+      "medium": "oil",
+      "view": "street",
+      "time": "golden_hour",
+      "weather": "clear",
+      "moves": 45
+    },
+    {
+      "name": "Beirut",
+      "country": "LB",
+      "rows": 7,
+      "columns": 4,
+      "holes": 2,
+      "difficulty": "hard",
+      "subject": "the Pigeon Rocks off the coast with the city along the Mediterranean",
+      "fact": "Beirut's Pigeon Rocks are two giant rock arches standing in the sea!",
+      "locked_tiles": [
+        {
+          "row": 1,
+          "column": 1
+        },
+        {
+          "row": 1,
+          "column": 2
+        },
+        {
+          "row": 4,
+          "column": 0
+        },
+        {
+          "row": 4,
+          "column": 3
+        }
+      ],
+      "medium": "photo",
+      "view": "drone",
+      "time": "afternoon",
+      "weather": "dramatic_clouds",
+      "season": "winter",
+      "mood_detail": "waves breaking around the rocks",
+      "moves": 105
+    },
+    {
+      "name": "Istanbul",
+      "country": "TR",
+      "rows": 6,
+      "columns": 4,
+      "holes": 2,
+      "difficulty": "medium",
+      "subject": "the Hagia Sophia and the Blue Mosque above the Bosphorus",
+      "fact": "Istanbul is built on two continents, Europe and Asia!",
+      "ice_rows": [
+        3,
+        4,
+        5
+      ],
+      "medium": "gouache",
+      "view": "helicopter",
+      "time": "morning",
+      "weather": "light_snow",
+      "season": "winter",
+      "moves": 95
+    },
+    {
+      "name": "Jerusalem",
+      "country": "IL",
+      "rows": 5,
+      "columns": 3,
+      "holes": 2,
+      "difficulty": "easy",
+      "subject": "the stone walls and a gate of the Old City seen from the street, the golden Dome of the Rock rising above",
+      "fact": "The walls around Jerusalem's Old City have eight gates!",
+      "medium": "retro_photo",
+      "view": "street",
+      "time": "golden_hour",
+      "weather": "few_clouds",
+      "moves": 55
+    },
+    {
+      "name": "Baghdad",
+      "country": "IQ",
+      "rows": 6,
+      "columns": 3,
+      "holes": 2,
+      "difficulty": "hard",
+      "subject": "the Tigris River flowing through the city with palm trees and bridges",
+      "fact": "Baghdad's House of Wisdom was a great library and centre of learning 1,200 years ago!",
+      "locked_tiles": [
+        {
+          "row": 0,
+          "column": 1
+        },
+        {
+          "row": 2,
+          "column": 0
+        },
+        {
+          "row": 4,
+          "column": 2
+        }
+      ],
+      "medium": "ink_wash",
+      "view": "drone",
+      "time": "dusk",
+      "weather": "haze",
+      "moves": 55
+    },
+    {
+      "name": "Tehran",
+      "country": "IR",
+      "rows": 5,
+      "columns": 4,
+      "holes": 1,
+      "difficulty": "hard",
+      "subject": "the Milad Tower at the end of a wide tree-lined avenue, the snowy Alborz mountains behind",
+      "fact": "Tehran has snowy mountains so close that you can go skiing near the city!",
+      "medium": "photo",
+      "view": "street",
+      "time": "morning",
+      "weather": "clear",
+      "season": "winter",
+      "moves": 100
+    },
+    {
+      "name": "Kuwait City",
+      "country": "KW",
+      "rows": 8,
+      "columns": 4,
+      "holes": 2,
+      "difficulty": "boss",
+      "subject": "the Kuwait Towers with their blue-patterned spheres by the Gulf and the skyline",
+      "fact": "The Kuwait Towers' big spheres are covered in thousands of shiny blue-green discs!",
+      "ice_rows": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "medium": "watercolour",
+      "view": "drone",
+      "time": "afternoon",
+      "weather": "clear",
+      "season": "summer",
+      "moves": 155
+    }
+  ]
+}

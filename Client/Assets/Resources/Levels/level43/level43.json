@@ -1,0 +1,17 @@
+{
+    "id": 43,
+    "rows": 7,
+    "columns": 4,
+    "moves": 120,
+    "holes": 2,
+    "name": "Kuala Lumpur",
+    "game_mode": "slide",
+    "locked_tiles": [],
+    "ice_rows": [
+        4,
+        5,
+        6
+    ],
+    "country": "MY",
+    "fact": "The Petronas Towers are joined by a skybridge 170 metres above the ground!"
+}

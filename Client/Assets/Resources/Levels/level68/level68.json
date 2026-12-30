@@ -1,0 +1,13 @@
+{
+    "id": 68,
+    "rows": 5,
+    "columns": 3,
+    "moves": 50,
+    "holes": 1,
+    "name": "Canberra",
+    "game_mode": "slide",
+    "locked_tiles": [],
+    "ice_rows": [],
+    "country": "AU",
+    "fact": "The flagpole on Parliament House in Canberra is 81 metres tall!"
+}

@@ -1,0 +1,13 @@
+{
+    "id": 61,
+    "rows": 5,
+    "columns": 3,
+    "moves": 60,
+    "holes": 2,
+    "name": "Sydney",
+    "game_mode": "slide",
+    "locked_tiles": [],
+    "ice_rows": [],
+    "country": "AU",
+    "fact": "The Sydney Opera House roof is covered in more than one million tiles!"
+}

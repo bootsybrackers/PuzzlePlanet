@@ -1,0 +1,16 @@
+{
+    "id": 74,
+    "rows": 5,
+    "columns": 4,
+    "moves": 55,
+    "holes": 2,
+    "name": "Abu Dhabi",
+    "game_mode": "slide",
+    "locked_tiles": [],
+    "ice_rows": [
+        3,
+        4
+    ],
+    "country": "AE",
+    "fact": "The Sheikh Zayed Grand Mosque has 82 white domes!"
+}

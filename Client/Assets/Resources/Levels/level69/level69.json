@@ -1,0 +1,30 @@
+{
+    "id": 69,
+    "rows": 6,
+    "columns": 4,
+    "moves": 90,
+    "holes": 2,
+    "name": "Christchurch",
+    "game_mode": "slide",
+    "locked_tiles": [
+        {
+            "row": 1,
+            "column": 0
+        },
+        {
+            "row": 1,
+            "column": 3
+        },
+        {
+            "row": 4,
+            "column": 0
+        },
+        {
+            "row": 4,
+            "column": 3
+        }
+    ],
+    "ice_rows": [],
+    "country": "NZ",
+    "fact": "In Christchurch you can float down the Avon River in a flat boat called a punt!"
+}

@@ -1,0 +1,13 @@
+{
+    "id": 47,
+    "rows": 5,
+    "columns": 3,
+    "moves": 55,
+    "holes": 2,
+    "name": "Taipei",
+    "game_mode": "slide",
+    "locked_tiles": [],
+    "ice_rows": [],
+    "country": "TW",
+    "fact": "Taipei 101 was once the tallest building in the world, and it looks like a giant bamboo stalk!"
+}

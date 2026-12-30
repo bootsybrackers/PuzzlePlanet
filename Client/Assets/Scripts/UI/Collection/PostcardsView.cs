@@ -182,7 +182,23 @@ namespace PuzzleParty.UI.Collection
                 tab.button.onClick.RemoveAllListeners();
                 tab.button.onClick.AddListener(() => ShowMap(map));
             }
-            LayoutRebuilder.MarkLayoutForRebuild((RectTransform)tabs[0].button.transform.parent);
+            var row = (RectTransform)tabs[0].button.transform.parent;
+            LayoutRebuilder.ForceRebuildLayoutImmediate(row);
+            int selectedIndex = System.Array.FindIndex(maps, m => m.id == selected.id);
+            if (selectedIndex >= 0 && selectedIndex < tabs.Length)
+                ScrollToTab(row, (RectTransform)tabs[selectedIndex].button.transform);
+        }
+
+        /// <summary>Scrolls the map tabs so the selected one is in view, centred where possible.</summary>
+        private static void ScrollToTab(RectTransform row, RectTransform tab)
+        {
+            var scroll = row.GetComponentInParent<ScrollRect>();
+            if (scroll == null) return;
+            float overflow = row.rect.width - scroll.viewport.rect.width;
+            if (overflow <= 0) { scroll.horizontalNormalizedPosition = 0; return; }
+            float centre = tab.anchoredPosition.x - scroll.viewport.rect.width / 2;
+            scroll.StopMovement();
+            scroll.horizontalNormalizedPosition = Mathf.Clamp01(centre / overflow);
         }
 
         private void ShowNextMapPanel(Map map, int collected, int total)

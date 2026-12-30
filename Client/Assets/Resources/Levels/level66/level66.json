@@ -1,0 +1,13 @@
+{
+    "id": 66,
+    "rows": 5,
+    "columns": 4,
+    "moves": 95,
+    "holes": 2,
+    "name": "Perth",
+    "game_mode": "slide",
+    "locked_tiles": [],
+    "ice_rows": [],
+    "country": "AU",
+    "fact": "Kings Park in Perth is bigger than New York's Central Park!"
+}

@@ -1,0 +1,279 @@
+{
+  "chapter": 4,
+  "name": "Asian Wonders",
+  "map_art_level": 1,
+  "country_names": {
+    "JP": "Japan",
+    "CN": "China",
+    "KR": "South Korea",
+    "TH": "Thailand",
+    "SG": "Singapore",
+    "HK": "Hong Kong",
+    "MY": "Malaysia",
+    "IN": "India",
+    "ID": "Indonesia",
+    "PH": "the Philippines",
+    "TW": "Taiwan",
+    "VN": "Vietnam"
+  },
+  "levels": [
+    {
+      "name": "Tokyo",
+      "country": "JP",
+      "rows": 4,
+      "columns": 3,
+      "holes": 2,
+      "difficulty": "easy",
+      "subject": "Tokyo Tower in the middle distance surrounded by pink cherry blossom trees, Mount Fuji faint on the horizon",
+      "fact": "On clear days you can see Mount Fuji from Tokyo, more than 100 km away!",
+      "medium": "watercolour",
+      "view": "drone",
+      "time": "morning",
+      "weather": "few_clouds",
+      "season": "spring",
+      "moves": 30
+    },
+    {
+      "name": "Beijing",
+      "country": "CN",
+      "rows": 5,
+      "columns": 3,
+      "holes": 2,
+      "difficulty": "medium",
+      "subject": "a courtyard inside the Forbidden City, red walls and golden-tiled roofs ahead and a wide stone square in front",
+      "fact": "The Forbidden City has around 980 buildings, and its roofs are covered in golden tiles!",
+      "locked_tiles": [
+        {
+          "row": 0,
+          "column": 1
+        },
+        {
+          "row": 1,
+          "column": 1
+        }
+      ],
+      "medium": "photo",
+      "view": "street",
+      "time": "morning",
+      "weather": "light_snow",
+      "season": "winter",
+      "moves": 45
+    },
+    {
+      "name": "Seoul",
+      "country": "KR",
+      "rows": 5,
+      "columns": 3,
+      "holes": 2,
+      "difficulty": "medium",
+      "subject": "N Seoul Tower on Namsan mountain above the city, the Han River and its bridges below",
+      "fact": "N Seoul Tower sits on Namsan mountain, right in the middle of the city!",
+      "ice_rows": [
+        0,
+        1
+      ],
+      "medium": "oil",
+      "view": "helicopter",
+      "time": "golden_hour",
+      "weather": "clear",
+      "season": "autumn",
+      "moves": 55
+    },
+    {
+      "name": "Bangkok",
+      "country": "TH",
+      "rows": 6,
+      "columns": 4,
+      "holes": 2,
+      "difficulty": "medium",
+      "subject": "Wat Arun lit up across the Chao Phraya River, seen from the riverside promenade with long-tail boats moored in front",
+      "fact": "Wat Arun's tall spire is decorated with millions of pieces of colourful porcelain!",
+      "medium": "photo",
+      "view": "street",
+      "time": "dusk",
+      "weather": "few_clouds",
+      "moves": 90
+    },
+    {
+      "name": "Singapore",
+      "country": "SG",
+      "rows": 5,
+      "columns": 3,
+      "holes": 1,
+      "difficulty": "hard",
+      "subject": "Marina Bay Sands and the Gardens by the Bay supertrees glowing with lights, the bay and skyline behind",
+      "fact": "The supertrees at Gardens by the Bay are vertical gardens up to 50 metres tall!",
+      "medium": "photo",
+      "view": "drone",
+      "time": "night",
+      "weather": "clear",
+      "moves": 55
+    },
+    {
+      "name": "Hong Kong",
+      "country": "HK",
+      "rows": 5,
+      "columns": 4,
+      "holes": 2,
+      "difficulty": "easy",
+      "subject": "a busy Hong Kong street with double-decker trams, dense tall apartment buildings and hanging shop signs without readable words, skyscrapers behind",
+      "fact": "Victoria Harbour is crossed by the Star Ferry, which has run since 1888!",
+      "locked_tiles": [
+        {
+          "row": 0,
+          "column": 0
+        },
+        {
+          "row": 0,
+          "column": 3
+        },
+        {
+          "row": 4,
+          "column": 0
+        }
+      ],
+      "medium": "gouache",
+      "view": "street",
+      "time": "afternoon",
+      "weather": "after_rain",
+      "moves": 105
+    },
+    {
+      "name": "Kuala Lumpur",
+      "country": "MY",
+      "rows": 7,
+      "columns": 4,
+      "holes": 2,
+      "difficulty": "medium",
+      "subject": "the Petronas Twin Towers rising above the city and parks",
+      "fact": "The Petronas Towers are joined by a skybridge 170 metres above the ground!",
+      "ice_rows": [
+        4,
+        5,
+        6
+      ],
+      "medium": "vintage_poster",
+      "view": "drone",
+      "time": "sunrise",
+      "weather": "few_clouds",
+      "moves": 120
+    },
+    {
+      "name": "New Delhi",
+      "country": "IN",
+      "rows": 5,
+      "columns": 3,
+      "holes": 2,
+      "difficulty": "hard",
+      "subject": "India Gate at the end of the long tree-lined Kartavya Path, seen from the boulevard with lawns and fountains on both sides",
+      "fact": "India Gate is a 42-metre-tall arch built to honour soldiers!",
+      "locked_tiles": [
+        {
+          "row": 0,
+          "column": 0
+        },
+        {
+          "row": 1,
+          "column": 1
+        },
+        {
+          "row": 2,
+          "column": 2
+        }
+      ],
+      "medium": "retro_photo",
+      "view": "street",
+      "time": "morning",
+      "weather": "haze",
+      "season": "winter",
+      "moves": 45
+    },
+    {
+      "name": "Jakarta",
+      "country": "ID",
+      "rows": 4,
+      "columns": 3,
+      "holes": 1,
+      "difficulty": "medium",
+      "subject": "the National Monument (Monas) with its golden flame in Merdeka Square, skyscrapers around it",
+      "fact": "The flame on top of Jakarta's National Monument is covered in real gold!",
+      "medium": "photo",
+      "view": "helicopter",
+      "time": "afternoon",
+      "weather": "dramatic_clouds",
+      "season": "wet_season",
+      "moves": 50
+    },
+    {
+      "name": "Manila",
+      "country": "PH",
+      "rows": 6,
+      "columns": 4,
+      "holes": 2,
+      "difficulty": "hard",
+      "subject": "Manila Bay with the old walled city of Intramuros and the skyline along the shore",
+      "fact": "Manila Bay is famous for some of the most beautiful sunsets in Asia!",
+      "locked_tiles": [
+        {
+          "row": 1,
+          "column": 1
+        },
+        {
+          "row": 1,
+          "column": 2
+        },
+        {
+          "row": 4,
+          "column": 1
+        },
+        {
+          "row": 4,
+          "column": 2
+        }
+      ],
+      "medium": "photo",
+      "view": "drone",
+      "time": "golden_hour",
+      "weather": "few_clouds",
+      "moves": 85
+    },
+    {
+      "name": "Taipei",
+      "country": "TW",
+      "rows": 5,
+      "columns": 3,
+      "holes": 2,
+      "difficulty": "easy",
+      "subject": "Taipei 101 rising above a leafy city street with scooters and shops, green mountains behind",
+      "fact": "Taipei 101 was once the tallest building in the world, and it looks like a giant bamboo stalk!",
+      "medium": "watercolour",
+      "view": "street",
+      "time": "midday",
+      "weather": "few_clouds",
+      "season": "summer",
+      "moves": 55
+    },
+    {
+      "name": "Hanoi",
+      "country": "VN",
+      "rows": 7,
+      "columns": 4,
+      "holes": 2,
+      "difficulty": "boss",
+      "subject": "Hoan Kiem Lake with the red Huc Bridge and the tiled roofs of the Old Quarter around it",
+      "fact": "In the middle of Hoan Kiem Lake stands the little Turtle Tower!",
+      "ice_rows": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "medium": "ink_wash",
+      "view": "drone",
+      "time": "sunrise",
+      "weather": "mist",
+      "season": "autumn",
+      "moves": 95
+    }
+  ]
+}

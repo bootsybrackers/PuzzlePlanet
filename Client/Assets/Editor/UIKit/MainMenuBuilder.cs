@@ -413,8 +413,25 @@ namespace PuzzleParty.EditorTools.UIKit
 
         private static void BuildTabs(Transform content, SerializedObject so)
         {
-            RectTransform row = KitFactory.Rect("MapTabs", content);
-            KitFactory.TopStretch(row, 16, 44, 16, 90);
+            // A sideways-scrolling row: one tab per map, more than fit the screen once there
+            // are a few chapters. PostcardsView scrolls the selected tab into view.
+            RectTransform viewport = KitFactory.Rect("MapTabs", content);
+            KitFactory.TopStretch(viewport, 16, 50, 16, 87);
+            viewport.gameObject.AddComponent<RectMask2D>();
+            viewport.gameObject.AddComponent<Image>().color = Color.clear; // drag target
+            RectTransform row = KitFactory.Rect("Row", viewport);
+            row.anchorMin = new Vector2(0, 0);
+            row.anchorMax = new Vector2(0, 1);
+            row.pivot = new Vector2(0, 0.5f);
+            row.offsetMin = row.offsetMax = Vector2.zero;
+            var scroll = viewport.gameObject.AddComponent<ScrollRect>();
+            scroll.content = row;
+            scroll.viewport = viewport;
+            scroll.horizontal = true;
+            scroll.vertical = false;
+            scroll.movementType = ScrollRect.MovementType.Elastic;
+            scroll.scrollSensitivity = 20;
+            row.gameObject.AddComponent<ContentSizeFitter>().horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
             var layout = row.gameObject.AddComponent<HorizontalLayoutGroup>();
             layout.spacing = 8;
             layout.childAlignment = TextAnchor.MiddleLeft;

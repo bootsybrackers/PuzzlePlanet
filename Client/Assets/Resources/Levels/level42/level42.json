@@ -1,0 +1,26 @@
+{
+    "id": 42,
+    "rows": 5,
+    "columns": 4,
+    "moves": 105,
+    "holes": 2,
+    "name": "Hong Kong",
+    "game_mode": "slide",
+    "locked_tiles": [
+        {
+            "row": 0,
+            "column": 0
+        },
+        {
+            "row": 0,
+            "column": 3
+        },
+        {
+            "row": 4,
+            "column": 0
+        }
+    ],
+    "ice_rows": [],
+    "country": "HK",
+    "fact": "Victoria Harbour is crossed by the Star Ferry, which has run since 1888!"
+}

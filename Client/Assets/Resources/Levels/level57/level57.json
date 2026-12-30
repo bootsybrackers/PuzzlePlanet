@@ -1,0 +1,17 @@
+{
+    "id": 57,
+    "rows": 7,
+    "columns": 4,
+    "moves": 125,
+    "holes": 2,
+    "name": "Accra",
+    "game_mode": "slide",
+    "locked_tiles": [],
+    "ice_rows": [
+        4,
+        5,
+        6
+    ],
+    "country": "GH",
+    "fact": "The Black Star Gate in Accra celebrates Ghana's independence in 1957!"
+}

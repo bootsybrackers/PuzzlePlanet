@@ -1,0 +1,268 @@
+{
+  "chapter": 5,
+  "name": "African Treasures",
+  "map_art_level": 2,
+  "country_names": {
+    "EG": "Egypt",
+    "ZA": "South Africa",
+    "KE": "Kenya",
+    "MA": "Morocco",
+    "TN": "Tunisia",
+    "SN": "Senegal",
+    "ET": "Ethiopia",
+    "GH": "Ghana",
+    "DZ": "Algeria",
+    "NG": "Nigeria"
+  },
+  "levels": [
+    {
+      "name": "Cairo",
+      "country": "EG",
+      "rows": 5,
+      "columns": 3,
+      "holes": 2,
+      "difficulty": "easy",
+      "subject": "the Pyramids of Giza at the edge of the city with the Nile valley in the distance",
+      "fact": "The Great Pyramid was the tallest building in the world for almost 4,000 years!",
+      "medium": "vintage_poster",
+      "view": "helicopter",
+      "time": "sunrise",
+      "weather": "haze",
+      "moves": 60
+    },
+    {
+      "name": "Cape Town",
+      "country": "ZA",
+      "rows": 5,
+      "columns": 3,
+      "holes": 2,
+      "difficulty": "medium",
+      "subject": "Table Mountain with its flat top above the city and the harbour",
+      "fact": "Table Mountain is flat on top, and clouds sometimes cover it like a tablecloth!",
+      "ice_rows": [
+        3,
+        4
+      ],
+      "medium": "photo",
+      "view": "drone",
+      "time": "midday",
+      "weather": "few_clouds",
+      "season": "summer",
+      "mood_detail": "a white blanket of cloud spilling over the flat top of Table Mountain",
+      "moves": 30
+    },
+    {
+      "name": "Nairobi",
+      "country": "KE",
+      "rows": 6,
+      "columns": 4,
+      "holes": 2,
+      "difficulty": "medium",
+      "subject": "giraffes walking across the savanna of Nairobi National Park, seen at ground level, the city skyline on the horizon",
+      "fact": "Nairobi has a national park with giraffes and lions right next to the city!",
+      "locked_tiles": [
+        {
+          "row": 0,
+          "column": 1
+        },
+        {
+          "row": 2,
+          "column": 2
+        },
+        {
+          "row": 4,
+          "column": 1
+        }
+      ],
+      "medium": "gouache",
+      "view": "street",
+      "time": "golden_hour",
+      "weather": "clear",
+      "season": "dry_season",
+      "moves": 95
+    },
+    {
+      "name": "Marrakech",
+      "country": "MA",
+      "rows": 5,
+      "columns": 3,
+      "holes": 1,
+      "difficulty": "hard",
+      "subject": "the busy Jemaa el-Fnaa square with lantern-lit food stalls and smoke rising, the Koutoubia Mosque minaret beyond",
+      "fact": "Marrakech's big square Jemaa el-Fnaa fills with storytellers and food stalls every evening!",
+      "medium": "oil",
+      "view": "street",
+      "time": "dusk",
+      "weather": "haze",
+      "moves": 50
+    },
+    {
+      "name": "Casablanca",
+      "country": "MA",
+      "rows": 5,
+      "columns": 4,
+      "holes": 2,
+      "difficulty": "medium",
+      "subject": "the Hassan II Mosque on the edge of the Atlantic Ocean with waves and the city behind",
+      "fact": "The minaret of the Hassan II Mosque is about 210 metres tall, right by the ocean!",
+      "ice_rows": [
+        0,
+        1
+      ],
+      "medium": "photo",
+      "view": "drone",
+      "time": "morning",
+      "weather": "wind",
+      "mood_detail": "waves crashing on the rocks below",
+      "moves": 95
+    },
+    {
+      "name": "Tunis",
+      "country": "TN",
+      "rows": 4,
+      "columns": 3,
+      "holes": 2,
+      "difficulty": "easy",
+      "subject": "a narrow lane in Sidi Bou Said with white houses, bright blue doors and bougainvillea, the sea glimpsed at the end",
+      "fact": "In Sidi Bou Said near Tunis, almost every house is white with bright blue doors!",
+      "medium": "watercolour",
+      "view": "street",
+      "time": "midday",
+      "weather": "clear",
+      "season": "summer",
+      "moves": 40
+    },
+    {
+      "name": "Dakar",
+      "country": "SN",
+      "rows": 6,
+      "columns": 4,
+      "holes": 2,
+      "difficulty": "hard",
+      "subject": "the African Renaissance Monument on its hill above the city and the Atlantic coast",
+      "fact": "The African Renaissance Monument in Dakar is taller than the Statue of Liberty!",
+      "locked_tiles": [
+        {
+          "row": 0,
+          "column": 0
+        },
+        {
+          "row": 0,
+          "column": 3
+        },
+        {
+          "row": 5,
+          "column": 0
+        },
+        {
+          "row": 5,
+          "column": 3
+        }
+      ],
+      "medium": "retro_photo",
+      "view": "helicopter",
+      "time": "golden_hour",
+      "weather": "few_clouds",
+      "moves": 90
+    },
+    {
+      "name": "Addis Ababa",
+      "country": "ET",
+      "rows": 5,
+      "columns": 3,
+      "holes": 2,
+      "difficulty": "medium",
+      "subject": "the city spread across green highlands with Entoto mountain behind",
+      "fact": "Addis Ababa lies about 2,355 metres up in the mountains, one of the highest capitals!",
+      "locked_tiles": [
+        {
+          "row": 1,
+          "column": 0
+        },
+        {
+          "row": 1,
+          "column": 2
+        }
+      ],
+      "medium": "photo",
+      "view": "drone",
+      "time": "morning",
+      "weather": "after_rain",
+      "season": "wet_season",
+      "moves": 50
+    },
+    {
+      "name": "Accra",
+      "country": "GH",
+      "rows": 7,
+      "columns": 4,
+      "holes": 2,
+      "difficulty": "medium",
+      "subject": "Independence Square and its Black Star Gate by the ocean, the city around it",
+      "fact": "The Black Star Gate in Accra celebrates Ghana's independence in 1957!",
+      "ice_rows": [
+        4,
+        5,
+        6
+      ],
+      "medium": "ink_wash",
+      "view": "drone",
+      "time": "afternoon",
+      "weather": "dramatic_clouds",
+      "moves": 125
+    },
+    {
+      "name": "Johannesburg",
+      "country": "ZA",
+      "rows": 5,
+      "columns": 3,
+      "holes": 1,
+      "difficulty": "hard",
+      "subject": "a Johannesburg street lined with jacaranda trees in purple bloom, the Hillbrow Tower above the rooftops",
+      "fact": "Johannesburg has millions of trees, one of the largest city forests in the world!",
+      "medium": "watercolour",
+      "view": "street",
+      "time": "midday",
+      "weather": "clear",
+      "season": "spring",
+      "moves": 55
+    },
+    {
+      "name": "Algiers",
+      "country": "DZ",
+      "rows": 5,
+      "columns": 4,
+      "holes": 2,
+      "difficulty": "easy",
+      "subject": "the white buildings of Algiers stacked above the bay, the Maqam Echahid monument on the hill",
+      "fact": "Algiers is called 'Algiers the White' because of its gleaming white buildings!",
+      "medium": "photo",
+      "view": "helicopter",
+      "time": "morning",
+      "weather": "few_clouds",
+      "season": "spring",
+      "moves": 100
+    },
+    {
+      "name": "Lagos",
+      "country": "NG",
+      "rows": 8,
+      "columns": 4,
+      "holes": 2,
+      "difficulty": "boss",
+      "subject": "the Lagos skyline lit up and the long Third Mainland Bridge across the lagoon with streams of car lights",
+      "fact": "The Third Mainland Bridge in Lagos is about 11.8 km long!",
+      "ice_rows": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "medium": "photo",
+      "view": "drone",
+      "time": "night",
+      "weather": "clear",
+      "moves": 120
+    }
+  ]
+}

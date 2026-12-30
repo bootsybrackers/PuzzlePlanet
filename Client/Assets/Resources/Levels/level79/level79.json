@@ -1,0 +1,30 @@
+{
+    "id": 79,
+    "rows": 7,
+    "columns": 4,
+    "moves": 105,
+    "holes": 2,
+    "name": "Beirut",
+    "game_mode": "slide",
+    "locked_tiles": [
+        {
+            "row": 1,
+            "column": 1
+        },
+        {
+            "row": 1,
+            "column": 2
+        },
+        {
+            "row": 4,
+            "column": 0
+        },
+        {
+            "row": 4,
+            "column": 3
+        }
+    ],
+    "ice_rows": [],
+    "country": "LB",
+    "fact": "Beirut's Pigeon Rocks are two giant rock arches standing in the sea!"
+}

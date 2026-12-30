@@ -1,0 +1,16 @@
+{
+    "id": 39,
+    "rows": 5,
+    "columns": 3,
+    "moves": 55,
+    "holes": 2,
+    "name": "Seoul",
+    "game_mode": "slide",
+    "locked_tiles": [],
+    "ice_rows": [
+        0,
+        1
+    ],
+    "country": "KR",
+    "fact": "N Seoul Tower sits on Namsan mountain, right in the middle of the city!"
+}

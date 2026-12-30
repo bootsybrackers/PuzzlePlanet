@@ -1,0 +1,16 @@
+{
+    "id": 77,
+    "rows": 5,
+    "columns": 3,
+    "moves": 55,
+    "holes": 2,
+    "name": "Muscat",
+    "game_mode": "slide",
+    "locked_tiles": [],
+    "ice_rows": [
+        0,
+        1
+    ],
+    "country": "OM",
+    "fact": "Muscat is surrounded by rugged mountains that reach right down to the sea!"
+}

@@ -1,0 +1,18 @@
+{
+    "id": 60,
+    "rows": 8,
+    "columns": 4,
+    "moves": 120,
+    "holes": 2,
+    "name": "Lagos",
+    "game_mode": "slide",
+    "locked_tiles": [],
+    "ice_rows": [
+        4,
+        5,
+        6,
+        7
+    ],
+    "country": "NG",
+    "fact": "The Third Mainland Bridge in Lagos is about 11.8 km long!"
+}

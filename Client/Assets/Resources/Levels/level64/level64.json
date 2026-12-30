@@ -1,0 +1,16 @@
+{
+    "id": 64,
+    "rows": 6,
+    "columns": 4,
+    "moves": 130,
+    "holes": 2,
+    "name": "Wellington",
+    "game_mode": "slide",
+    "locked_tiles": [],
+    "ice_rows": [
+        0,
+        1
+    ],
+    "country": "NZ",
+    "fact": "Wellington's red cable car has carried people up the hill since 1902!"
+}

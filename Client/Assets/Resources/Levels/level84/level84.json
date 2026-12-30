@@ -1,0 +1,18 @@
+{
+    "id": 84,
+    "rows": 8,
+    "columns": 4,
+    "moves": 155,
+    "holes": 2,
+    "name": "Kuwait City",
+    "game_mode": "slide",
+    "locked_tiles": [],
+    "ice_rows": [
+        0,
+        1,
+        2,
+        3
+    ],
+    "country": "KW",
+    "fact": "The Kuwait Towers' big spheres are covered in thousands of shiny blue-green discs!"
+}

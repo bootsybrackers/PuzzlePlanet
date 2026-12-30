@@ -1,0 +1,17 @@
+{
+    "id": 67,
+    "rows": 7,
+    "columns": 4,
+    "moves": 115,
+    "holes": 2,
+    "name": "Adelaide",
+    "game_mode": "slide",
+    "locked_tiles": [],
+    "ice_rows": [
+        4,
+        5,
+        6
+    ],
+    "country": "AU",
+    "fact": "Adelaide's city centre is completely surrounded by a ring of parks!"
+}

@@ -1,0 +1,13 @@
+{
+    "id": 75,
+    "rows": 5,
+    "columns": 3,
+    "moves": 55,
+    "holes": 1,
+    "name": "Doha",
+    "game_mode": "slide",
+    "locked_tiles": [],
+    "ice_rows": [],
+    "country": "QA",
+    "fact": "Doha's seafront promenade, the Corniche, curves along the bay for 7 km!"
+}

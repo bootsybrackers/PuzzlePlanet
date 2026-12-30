@@ -1,0 +1,13 @@
+{
+    "id": 52,
+    "rows": 5,
+    "columns": 3,
+    "moves": 50,
+    "holes": 1,
+    "name": "Marrakech",
+    "game_mode": "slide",
+    "locked_tiles": [],
+    "ice_rows": [],
+    "country": "MA",
+    "fact": "Marrakech's big square Jemaa el-Fnaa fills with storytellers and food stalls every evening!"
+}

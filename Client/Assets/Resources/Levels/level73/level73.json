@@ -1,0 +1,13 @@
+{
+    "id": 73,
+    "rows": 5,
+    "columns": 3,
+    "moves": 60,
+    "holes": 2,
+    "name": "Dubai",
+    "game_mode": "slide",
+    "locked_tiles": [],
+    "ice_rows": [],
+    "country": "AE",
+    "fact": "The Burj Khalifa is the tallest building in the world, about 828 metres high!"
+}

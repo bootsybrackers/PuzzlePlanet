@@ -1,0 +1,26 @@
+{
+    "id": 51,
+    "rows": 6,
+    "columns": 4,
+    "moves": 95,
+    "holes": 2,
+    "name": "Nairobi",
+    "game_mode": "slide",
+    "locked_tiles": [
+        {
+            "row": 0,
+            "column": 1
+        },
+        {
+            "row": 2,
+            "column": 2
+        },
+        {
+            "row": 4,
+            "column": 1
+        }
+    ],
+    "ice_rows": [],
+    "country": "KE",
+    "fact": "Nairobi has a national park with giraffes and lions right next to the city!"
+}

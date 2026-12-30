@@ -20,6 +20,34 @@
       "startLevel": 25,
       "endLevel": 36,
       "theme": ""
+    },
+    {
+      "id": 4,
+      "name": "Asian Wonders",
+      "startLevel": 37,
+      "endLevel": 48,
+      "theme": ""
+    },
+    {
+      "id": 5,
+      "name": "African Treasures",
+      "startLevel": 49,
+      "endLevel": 60,
+      "theme": ""
+    },
+    {
+      "id": 6,
+      "name": "Oceanian Adventures",
+      "startLevel": 61,
+      "endLevel": 72,
+      "theme": ""
+    },
+    {
+      "id": 7,
+      "name": "Middle Eastern Marvels",
+      "startLevel": 73,
+      "endLevel": 84,
+      "theme": ""
     }
   ]
 }

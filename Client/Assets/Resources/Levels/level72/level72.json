@@ -1,0 +1,38 @@
+{
+    "id": 72,
+    "rows": 8,
+    "columns": 4,
+    "moves": 115,
+    "holes": 2,
+    "name": "Port Moresby",
+    "game_mode": "slide",
+    "locked_tiles": [
+        {
+            "row": 1,
+            "column": 1
+        },
+        {
+            "row": 1,
+            "column": 2
+        },
+        {
+            "row": 3,
+            "column": 0
+        },
+        {
+            "row": 3,
+            "column": 3
+        },
+        {
+            "row": 6,
+            "column": 1
+        },
+        {
+            "row": 6,
+            "column": 2
+        }
+    ],
+    "ice_rows": [],
+    "country": "PG",
+    "fact": "Papua New Guinea has more than 800 languages, more than any other country!"
+}

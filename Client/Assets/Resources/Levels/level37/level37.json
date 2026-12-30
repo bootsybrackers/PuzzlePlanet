@@ -1,0 +1,13 @@
+{
+    "id": 37,
+    "rows": 4,
+    "columns": 3,
+    "moves": 30,
+    "holes": 2,
+    "name": "Tokyo",
+    "game_mode": "slide",
+    "locked_tiles": [],
+    "ice_rows": [],
+    "country": "JP",
+    "fact": "On clear days you can see Mount Fuji from Tokyo, more than 100 km away!"
+}

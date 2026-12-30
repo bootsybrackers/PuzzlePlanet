@@ -22,6 +22,13 @@ namespace PuzzleParty.EditorTools.UIKit
             if (!assetPath.StartsWith(MapFolder) && !assetPath.StartsWith(LevelFolder)) return;
 
             var importer = (TextureImporter)assetImporter;
+            // Map art is loaded as a Sprite (Resources.Load<Sprite>). This project imports new
+            // textures as Default, so set it on a new map's first import (generated chapters).
+            if (assetPath.StartsWith(MapFolder) && importer.importSettingsMissing)
+            {
+                importer.textureType = TextureImporterType.Sprite;
+                importer.spriteImportMode = SpriteImportMode.Single;
+            }
             importer.mipmapEnabled = true;
             importer.mipmapFilter = TextureImporterMipFilter.KaiserFilter; // keeps thumbnails crisp
             importer.textureCompression = TextureImporterCompression.CompressedHQ;

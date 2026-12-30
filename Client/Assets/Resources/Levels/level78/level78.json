@@ -1,0 +1,13 @@
+{
+    "id": 78,
+    "rows": 4,
+    "columns": 3,
+    "moves": 45,
+    "holes": 1,
+    "name": "Amman",
+    "game_mode": "slide",
+    "locked_tiles": [],
+    "ice_rows": [],
+    "country": "JO",
+    "fact": "Amman has a Roman theatre almost 2,000 years old with room for 6,000 people!"
+}

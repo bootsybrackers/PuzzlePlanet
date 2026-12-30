@@ -1,0 +1,13 @@
+{
+    "id": 83,
+    "rows": 5,
+    "columns": 4,
+    "moves": 100,
+    "holes": 1,
+    "name": "Tehran",
+    "game_mode": "slide",
+    "locked_tiles": [],
+    "ice_rows": [],
+    "country": "IR",
+    "fact": "Tehran has snowy mountains so close that you can go skiing near the city!"
+}

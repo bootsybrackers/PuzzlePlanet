@@ -1,0 +1,13 @@
+{
+    "id": 59,
+    "rows": 5,
+    "columns": 4,
+    "moves": 100,
+    "holes": 2,
+    "name": "Algiers",
+    "game_mode": "slide",
+    "locked_tiles": [],
+    "ice_rows": [],
+    "country": "DZ",
+    "fact": "Algiers is called 'Algiers the White' because of its gleaming white buildings!"
+}

@@ -1,0 +1,16 @@
+{
+    "id": 53,
+    "rows": 5,
+    "columns": 4,
+    "moves": 95,
+    "holes": 2,
+    "name": "Casablanca",
+    "game_mode": "slide",
+    "locked_tiles": [],
+    "ice_rows": [
+        0,
+        1
+    ],
+    "country": "MA",
+    "fact": "The minaret of the Hassan II Mosque is about 210 metres tall, right by the ocean!"
+}

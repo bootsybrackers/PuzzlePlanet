@@ -1,0 +1,13 @@
+{
+    "id": 54,
+    "rows": 4,
+    "columns": 3,
+    "moves": 40,
+    "holes": 2,
+    "name": "Tunis",
+    "game_mode": "slide",
+    "locked_tiles": [],
+    "ice_rows": [],
+    "country": "TN",
+    "fact": "In Sidi Bou Said near Tunis, almost every house is white with bright blue doors!"
+}

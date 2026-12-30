@@ -1,0 +1,22 @@
+{
+    "id": 62,
+    "rows": 6,
+    "columns": 3,
+    "moves": 55,
+    "holes": 2,
+    "name": "Melbourne",
+    "game_mode": "slide",
+    "locked_tiles": [
+        {
+            "row": 0,
+            "column": 1
+        },
+        {
+            "row": 3,
+            "column": 1
+        }
+    ],
+    "ice_rows": [],
+    "country": "AU",
+    "fact": "Flinders Street Station is a famous yellow railway station from 1910!"
+}

@@ -1,0 +1,13 @@
+{
+    "id": 41,
+    "rows": 5,
+    "columns": 3,
+    "moves": 55,
+    "holes": 1,
+    "name": "Singapore",
+    "game_mode": "slide",
+    "locked_tiles": [],
+    "ice_rows": [],
+    "country": "SG",
+    "fact": "The supertrees at Gardens by the Bay are vertical gardens up to 50 metres tall!"
+}

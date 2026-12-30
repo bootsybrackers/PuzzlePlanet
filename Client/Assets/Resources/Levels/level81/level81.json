@@ -1,0 +1,13 @@
+{
+    "id": 81,
+    "rows": 5,
+    "columns": 3,
+    "moves": 55,
+    "holes": 2,
+    "name": "Jerusalem",
+    "game_mode": "slide",
+    "locked_tiles": [],
+    "ice_rows": [],
+    "country": "IL",
+    "fact": "The walls around Jerusalem's Old City have eight gates!"
+}

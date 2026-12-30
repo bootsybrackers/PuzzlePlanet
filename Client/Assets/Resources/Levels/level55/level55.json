@@ -1,0 +1,30 @@
+{
+    "id": 55,
+    "rows": 6,
+    "columns": 4,
+    "moves": 90,
+    "holes": 2,
+    "name": "Dakar",
+    "game_mode": "slide",
+    "locked_tiles": [
+        {
+            "row": 0,
+            "column": 0
+        },
+        {
+            "row": 0,
+            "column": 3
+        },
+        {
+            "row": 5,
+            "column": 0
+        },
+        {
+            "row": 5,
+            "column": 3
+        }
+    ],
+    "ice_rows": [],
+    "country": "SN",
+    "fact": "The African Renaissance Monument in Dakar is taller than the Statue of Liberty!"
+}

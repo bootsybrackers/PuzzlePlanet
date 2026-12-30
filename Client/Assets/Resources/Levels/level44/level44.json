@@ -1,0 +1,26 @@
+{
+    "id": 44,
+    "rows": 5,
+    "columns": 3,
+    "moves": 45,
+    "holes": 2,
+    "name": "New Delhi",
+    "game_mode": "slide",
+    "locked_tiles": [
+        {
+            "row": 0,
+            "column": 0
+        },
+        {
+            "row": 1,
+            "column": 1
+        },
+        {
+            "row": 2,
+            "column": 2
+        }
+    ],
+    "ice_rows": [],
+    "country": "IN",
+    "fact": "India Gate is a 42-metre-tall arch built to honour soldiers!"
+}

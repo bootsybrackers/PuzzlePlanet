@@ -1,0 +1,18 @@
+{
+    "id": 48,
+    "rows": 7,
+    "columns": 4,
+    "moves": 95,
+    "holes": 2,
+    "name": "Hanoi",
+    "game_mode": "slide",
+    "locked_tiles": [],
+    "ice_rows": [
+        3,
+        4,
+        5,
+        6
+    ],
+    "country": "VN",
+    "fact": "In the middle of Hoan Kiem Lake stands the little Turtle Tower!"
+}

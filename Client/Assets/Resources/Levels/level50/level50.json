@@ -1,0 +1,16 @@
+{
+    "id": 50,
+    "rows": 5,
+    "columns": 3,
+    "moves": 30,
+    "holes": 2,
+    "name": "Cape Town",
+    "game_mode": "slide",
+    "locked_tiles": [],
+    "ice_rows": [
+        3,
+        4
+    ],
+    "country": "ZA",
+    "fact": "Table Mountain is flat on top, and clouds sometimes cover it like a tablecloth!"
+}

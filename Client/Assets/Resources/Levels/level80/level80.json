@@ -1,0 +1,17 @@
+{
+    "id": 80,
+    "rows": 6,
+    "columns": 4,
+    "moves": 95,
+    "holes": 2,
+    "name": "Istanbul",
+    "game_mode": "slide",
+    "locked_tiles": [],
+    "ice_rows": [
+        3,
+        4,
+        5
+    ],
+    "country": "TR",
+    "fact": "Istanbul is built on two continents, Europe and Asia!"
+}

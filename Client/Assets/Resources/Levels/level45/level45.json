@@ -1,0 +1,13 @@
+{
+    "id": 45,
+    "rows": 4,
+    "columns": 3,
+    "moves": 50,
+    "holes": 1,
+    "name": "Jakarta",
+    "game_mode": "slide",
+    "locked_tiles": [],
+    "ice_rows": [],
+    "country": "ID",
+    "fact": "The flame on top of Jakarta's National Monument is covered in real gold!"
+}

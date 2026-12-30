@@ -1,0 +1,16 @@
+{
+    "id": 70,
+    "rows": 5,
+    "columns": 3,
+    "moves": 35,
+    "holes": 2,
+    "name": "Hobart",
+    "game_mode": "slide",
+    "locked_tiles": [],
+    "ice_rows": [
+        3,
+        4
+    ],
+    "country": "AU",
+    "fact": "Hobart sits at the foot of a mountain that often has snow on top!"
+}

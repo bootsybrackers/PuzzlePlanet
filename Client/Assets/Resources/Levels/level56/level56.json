@@ -1,0 +1,22 @@
+{
+    "id": 56,
+    "rows": 5,
+    "columns": 3,
+    "moves": 50,
+    "holes": 2,
+    "name": "Addis Ababa",
+    "game_mode": "slide",
+    "locked_tiles": [
+        {
+            "row": 1,
+            "column": 0
+        },
+        {
+            "row": 1,
+            "column": 2
+        }
+    ],
+    "ice_rows": [],
+    "country": "ET",
+    "fact": "Addis Ababa lies about 2,355 metres up in the mountains, one of the highest capitals!"
+}

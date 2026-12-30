@@ -1,0 +1,26 @@
+{
+    "id": 65,
+    "rows": 5,
+    "columns": 3,
+    "moves": 40,
+    "holes": 2,
+    "name": "Brisbane",
+    "game_mode": "slide",
+    "locked_tiles": [
+        {
+            "row": 0,
+            "column": 0
+        },
+        {
+            "row": 2,
+            "column": 1
+        },
+        {
+            "row": 4,
+            "column": 2
+        }
+    ],
+    "ice_rows": [],
+    "country": "AU",
+    "fact": "You can climb to the top of Brisbane's Story Bridge, 80 metres above the river!"
+}

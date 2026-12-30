@@ -1,0 +1,284 @@
+{
+  "chapter": 6,
+  "name": "Oceanian Adventures",
+  "map_art_level": 1,
+  "country_names": {
+    "AU": "Australia",
+    "NZ": "New Zealand",
+    "FJ": "Fiji",
+    "PG": "Papua New Guinea"
+  },
+  "levels": [
+    {
+      "name": "Sydney",
+      "country": "AU",
+      "rows": 5,
+      "columns": 3,
+      "holes": 2,
+      "difficulty": "easy",
+      "subject": "the Sydney Opera House and Harbour Bridge on the sparkling harbour",
+      "fact": "The Sydney Opera House roof is covered in more than one million tiles!",
+      "medium": "vintage_poster",
+      "view": "drone",
+      "time": "midday",
+      "weather": "clear",
+      "season": "summer",
+      "moves": 60
+    },
+    {
+      "name": "Melbourne",
+      "country": "AU",
+      "rows": 6,
+      "columns": 3,
+      "holes": 2,
+      "difficulty": "medium",
+      "subject": "Flinders Street Station seen from the street corner, a green tram passing, autumn trees and skyscrapers behind",
+      "fact": "Flinders Street Station is a famous yellow railway station from 1910!",
+      "locked_tiles": [
+        {
+          "row": 0,
+          "column": 1
+        },
+        {
+          "row": 3,
+          "column": 1
+        }
+      ],
+      "medium": "photo",
+      "view": "street",
+      "time": "afternoon",
+      "weather": "after_rain",
+      "season": "autumn",
+      "moves": 55
+    },
+    {
+      "name": "Auckland",
+      "country": "NZ",
+      "rows": 5,
+      "columns": 3,
+      "holes": 1,
+      "difficulty": "medium",
+      "subject": "the Sky Tower above the city and its marina full of sailboats",
+      "fact": "Auckland is called the City of Sails because so many people own boats!",
+      "medium": "watercolour",
+      "view": "drone",
+      "time": "morning",
+      "weather": "few_clouds",
+      "season": "summer",
+      "moves": 75
+    },
+    {
+      "name": "Wellington",
+      "country": "NZ",
+      "rows": 6,
+      "columns": 4,
+      "holes": 2,
+      "difficulty": "medium",
+      "subject": "the red Wellington cable car climbing the hillside track, seen from beside the track, the city and harbour below",
+      "fact": "Wellington's red cable car has carried people up the hill since 1902!",
+      "ice_rows": [
+        0,
+        1
+      ],
+      "medium": "gouache",
+      "view": "street",
+      "time": "afternoon",
+      "weather": "wind",
+      "season": "spring",
+      "moves": 130
+    },
+    {
+      "name": "Brisbane",
+      "country": "AU",
+      "rows": 5,
+      "columns": 3,
+      "holes": 2,
+      "difficulty": "hard",
+      "subject": "the Story Bridge lit up over the Brisbane River with the glowing skyline",
+      "fact": "You can climb to the top of Brisbane's Story Bridge, 80 metres above the river!",
+      "locked_tiles": [
+        {
+          "row": 0,
+          "column": 0
+        },
+        {
+          "row": 2,
+          "column": 1
+        },
+        {
+          "row": 4,
+          "column": 2
+        }
+      ],
+      "medium": "photo",
+      "view": "helicopter",
+      "time": "night",
+      "weather": "clear",
+      "moves": 40
+    },
+    {
+      "name": "Perth",
+      "country": "AU",
+      "rows": 5,
+      "columns": 4,
+      "holes": 2,
+      "difficulty": "easy",
+      "subject": "the Perth skyline beside the wide Swan River seen from Kings Park",
+      "fact": "Kings Park in Perth is bigger than New York's Central Park!",
+      "medium": "retro_photo",
+      "view": "drone",
+      "time": "sunrise",
+      "weather": "clear",
+      "season": "spring",
+      "moves": 95
+    },
+    {
+      "name": "Adelaide",
+      "country": "AU",
+      "rows": 7,
+      "columns": 4,
+      "holes": 2,
+      "difficulty": "medium",
+      "subject": "the city centre and its parklands with the Adelaide Hills behind",
+      "fact": "Adelaide's city centre is completely surrounded by a ring of parks!",
+      "ice_rows": [
+        4,
+        5,
+        6
+      ],
+      "medium": "oil",
+      "view": "helicopter",
+      "time": "golden_hour",
+      "weather": "few_clouds",
+      "season": "autumn",
+      "moves": 115
+    },
+    {
+      "name": "Canberra",
+      "country": "AU",
+      "rows": 5,
+      "columns": 3,
+      "holes": 1,
+      "difficulty": "hard",
+      "subject": "Parliament House with its giant flagpole and Lake Burley Griffin, autumn trees all around",
+      "fact": "The flagpole on Parliament House in Canberra is 81 metres tall!",
+      "medium": "photo",
+      "view": "drone",
+      "time": "morning",
+      "weather": "mist",
+      "season": "autumn",
+      "moves": 50
+    },
+    {
+      "name": "Christchurch",
+      "country": "NZ",
+      "rows": 6,
+      "columns": 4,
+      "holes": 2,
+      "difficulty": "hard",
+      "subject": "the Avon River from its bank with a punt gliding past, blossom trees and stone buildings, the Southern Alps snowy on the horizon",
+      "fact": "In Christchurch you can float down the Avon River in a flat boat called a punt!",
+      "locked_tiles": [
+        {
+          "row": 1,
+          "column": 0
+        },
+        {
+          "row": 1,
+          "column": 3
+        },
+        {
+          "row": 4,
+          "column": 0
+        },
+        {
+          "row": 4,
+          "column": 3
+        }
+      ],
+      "medium": "watercolour",
+      "view": "street",
+      "time": "midday",
+      "weather": "few_clouds",
+      "season": "spring",
+      "moves": 90
+    },
+    {
+      "name": "Hobart",
+      "country": "AU",
+      "rows": 5,
+      "columns": 3,
+      "holes": 2,
+      "difficulty": "medium",
+      "subject": "the waterfront with colourful fishing boats in the harbour, kunanyi / Mount Wellington rising behind",
+      "fact": "Hobart sits at the foot of a mountain that often has snow on top!",
+      "ice_rows": [
+        3,
+        4
+      ],
+      "medium": "ink_wash",
+      "view": "street",
+      "time": "morning",
+      "weather": "clear",
+      "season": "winter",
+      "moves": 35
+    },
+    {
+      "name": "Suva",
+      "country": "FJ",
+      "rows": 4,
+      "columns": 3,
+      "holes": 2,
+      "difficulty": "easy",
+      "subject": "the harbour and green tropical hills with palm-lined shores",
+      "fact": "Suva is the capital of Fiji, a country of more than 300 islands!",
+      "medium": "photo",
+      "view": "drone",
+      "time": "afternoon",
+      "weather": "showers",
+      "season": "wet_season",
+      "moves": 35
+    },
+    {
+      "name": "Port Moresby",
+      "country": "PG",
+      "rows": 8,
+      "columns": 4,
+      "holes": 2,
+      "difficulty": "boss",
+      "subject": "the city along the turquoise bay with green hills and a coral reef offshore",
+      "fact": "Papua New Guinea has more than 800 languages, more than any other country!",
+      "locked_tiles": [
+        {
+          "row": 1,
+          "column": 1
+        },
+        {
+          "row": 1,
+          "column": 2
+        },
+        {
+          "row": 3,
+          "column": 0
+        },
+        {
+          "row": 3,
+          "column": 3
+        },
+        {
+          "row": 6,
+          "column": 1
+        },
+        {
+          "row": 6,
+          "column": 2
+        }
+      ],
+      "medium": "gouache",
+      "view": "helicopter",
+      "time": "golden_hour",
+      "weather": "dramatic_clouds",
+      "moves": 115
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+    "id": 71,
+    "rows": 4,
+    "columns": 3,
+    "moves": 35,
+    "holes": 2,
+    "name": "Suva",
+    "game_mode": "slide",
+    "locked_tiles": [],
+    "ice_rows": [],
+    "country": "FJ",
+    "fact": "Suva is the capital of Fiji, a country of more than 300 islands!"
+}

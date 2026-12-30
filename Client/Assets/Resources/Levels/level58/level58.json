@@ -1,0 +1,13 @@
+{
+    "id": 58,
+    "rows": 5,
+    "columns": 3,
+    "moves": 55,
+    "holes": 1,
+    "name": "Johannesburg",
+    "game_mode": "slide",
+    "locked_tiles": [],
+    "ice_rows": [],
+    "country": "ZA",
+    "fact": "Johannesburg has millions of trees, one of the largest city forests in the world!"
+}
