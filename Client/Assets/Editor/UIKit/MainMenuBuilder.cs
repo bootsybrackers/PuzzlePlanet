@@ -147,7 +147,7 @@ namespace PuzzleParty.EditorTools.UIKit
             coins.name = "CoinsPill";
             coins.anchorMin = coins.anchorMax = coins.pivot = new Vector2(0, 1);
             coins.anchoredPosition = new Vector2(16, -16);
-            KitFactory.Icon(coins, "coin", 30);
+            KitFactory.Icon(coins, "coin_outlined", 30);
             set("coinsText", KitFactory.Text(coins, "2,940", KitFont.FredokaBold, 18, UIColors.Navy, name: "Coins"));
 
             RectTransform mapPill = KitFactory.Pill(content, "pill_white", 40, null, KitFont.FredokaBold, 16, UIColors.Navy, 8, 14, 6);

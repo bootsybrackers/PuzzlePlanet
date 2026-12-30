@@ -211,7 +211,7 @@ namespace PuzzleParty.EditorTools.UIKit
             RectTransform coins = Instance("Pill_White", row);
             SetLabel(coins, "2,940");
             coins.GetComponent<HorizontalLayoutGroup>().padding.left = 6;
-            KitFactory.Icon(coins, "coin", 30).transform.SetSiblingIndex(1);
+            KitFactory.Icon(coins, "coin_outlined", 30).transform.SetSiblingIndex(1);
             RectTransform mapPill = Instance("Pill_White", row);
             SetLabel(mapPill, "Map 3");
             KitFactory.Icon(mapPill, "icon_map", 24).transform.SetSiblingIndex(1);
@@ -295,7 +295,7 @@ namespace PuzzleParty.EditorTools.UIKit
 
             // 10. Icons.
             row = Row(safe, 26, spacing: 7);
-            foreach (string icon in new[] { "icon_eye", "icon_free_move", "icon_flame", "icon_map", "icon_postcards", "coin", "circle_icon_cream" })
+            foreach (string icon in new[] { "icon_eye", "icon_free_move", "icon_flame", "icon_map", "icon_postcards", "coin_outlined", "circle_icon_cream" })
                 KitFactory.Icon(row, icon, 26);
             KitFactory.Icon(row, "icon_lock", 26, UIColors.LockedGrey);
             KitFactory.Icon(row, "icon_lock_outline", 26, UIColors.Yellow);

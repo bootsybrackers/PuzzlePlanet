@@ -163,13 +163,32 @@ function tab(color, edge) {
 const SUNKEN = (alpha, y = 3) => ({ inset: true, x: 0, y, blur: 0, color: `rgba(23,50,92,${alpha})` });
 
 // Pill with a navy border (tags, badges, map tabs, "Tap anywhere to start").
-function outlinedPill(name, bg, drop) {
-  const shadows = drop ? [{ x: 0, y: 4, blur: 0, color: NAVY }] : [];
+// Raised outlined pill (STYLE §2 Containers): navy extrusion 4, a 3px inner bottom in a darker
+// shade of the fill, a soft gloss band.
+function outlinedPill(name, bg, shade) {
   return {
     name, w: 60, h: 28,
     style: `border:3px solid ${NAVY};border-radius:14px;background:${bg}`,
-    shadows,
+    shadows: [
+      { inset: true, x: 0, y: -3, blur: 0, color: shade },
+      { x: 0, y: 4, blur: 0, color: NAVY },
+    ],
+    inner: GLOSS(0.5, '35%', '12%', 2),
     slice: { l: 14, r: 14, t: 13, b: 13 },
+  };
+}
+
+// A small raised disc (badges, coin, icon disc) drawn wholly inside its box, because these
+// sprites are placed at a fixed size (KitFactory.Icon, plain Images) without shadow margins:
+// a navy base `edge` px lower, and the outlined face on top of it.
+function raisedDisc(name, size, edge, face, shade, inner = '', gloss = 0.6) {
+  const box = `position:absolute;left:${edge / 2}px;right:${edge / 2}px;border-radius:50%`;
+  return {
+    name, w: size, h: size, style: 'background:transparent',
+    inner: `<div style="${box};top:${edge}px;bottom:0;background:${NAVY}"></div>` +
+      `<div style="${box};top:0;bottom:${edge}px;box-sizing:border-box;border:3px solid ${NAVY};background:${face};` +
+      `box-shadow:inset 0 -3px 0 ${shade};overflow:hidden;display:flex;align-items:center;justify-content:center">` +
+      (gloss ? GLOSS(gloss, '35%', '20%', 1) : '') + inner + '</div>',
   };
 }
 
@@ -240,15 +259,19 @@ export const SPRITES = [
   // Plain white pill with soft shadow: coins / map pills (G1), level pill (G2).
   {
     name: 'pill_white', w: 80, h: 40,
-    style: 'border-radius:20px;background:#FFFFFF',
-    shadows: [{ x: 0, y: 4, blur: 12, color: 'rgba(23,50,92,0.2)' }],
+    style: 'border-radius:20px;background:linear-gradient(180deg,#FFFFFF,#EEF3F8)',
+    shadows: [
+      { inset: true, x: 0, y: -3, blur: 0, color: '#DCE4EE' },
+      { x: 0, y: 3, blur: 0, color: '#B9C8D8' },
+      { x: 0, y: 6, blur: 10, color: 'rgba(23,50,92,0.2)' },
+    ],
     slice: { l: 20, r: 20, t: 19, b: 19 },
   },
-  outlinedPill('pill_outlined_white_drop', '#FFFFFF', true),
-  outlinedPill('pill_outlined_white', '#FFFFFF', false),
-  outlinedPill('pill_outlined_red', '#FF6F6F', false),
-  outlinedPill('pill_outlined_green', '#3DDC6A', false),
-  outlinedPill('pill_outlined_yellow', '#FFC83D', false),
+  outlinedPill('pill_outlined_white_drop', '#FFFFFF', '#DCE4EE'),
+  outlinedPill('pill_outlined_white', '#FFFFFF', '#DCE4EE'),
+  outlinedPill('pill_outlined_red', '#FF6F6F', '#C83A4C'),
+  outlinedPill('pill_outlined_green', '#3DDC6A', '#23A247'),
+  outlinedPill('pill_outlined_yellow', '#FFC83D', '#D48A00'),
   // Locked map tabs and the locked booster badge: a sunken grey pill.
   {
     name: 'pill_sunken', w: 60, h: 28,
@@ -270,16 +293,7 @@ export const SPRITES = [
   },
 
   // Round icon holder on booster buttons (G2).
-  {
-    name: 'circle_icon_cream', w: 40, h: 40,
-    style: `border-radius:50%;border:3px solid ${NAVY};background:radial-gradient(circle at 40% 35%,#FFFFFF 0 45%,#FFF4D0 100%)`,
-  },
-  // Coin (G1 coin pill, G3 coin chip).
-  {
-    name: 'coin', w: 30, h: 30,
-    style: 'border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFF1A8 0 20%,#FFC83D 50%,#F0A400 100%)',
-    shadows: [{ inset: true, x: 0, y: -2, blur: 0, color: 'rgba(0,0,0,0.12)' }],
-  },
+  raisedDisc('circle_icon_cream', 40, 3, 'radial-gradient(circle at 40% 35%,#FFFFFF 0 45%,#FFF4D0 100%)', '#F2D98A', '', 0.5),
   // One split-flap letter tile (G1 departures board). The letter is TMP text on top.
   {
     name: 'flap_tile', w: 11, h: 20,
@@ -332,11 +346,8 @@ export const SPRITES = [
     shadows: [SUNKEN(0.2)],
   },
   // Green check badge on an earned reward (G2a).
-  {
-    name: 'badge_check', w: 24, h: 24,
-    style: `border-radius:50%;border:3px solid ${NAVY};background:#3DDC6A;display:flex;align-items:center;justify-content:center`,
-    inner: '<svg width="12" height="12" viewBox="0 0 24 24" style="display:block"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-  },
+  raisedDisc('badge_check', 24, 2, '#3DDC6A', '#23A247',
+    '<svg width="11" height="11" viewBox="0 0 24 24" style="display:block;position:relative"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>'),
   // Reward token flying from the ribbon to its booster / the moves card (G2a).
   {
     name: 'token_gold', w: 34, h: 34,
@@ -384,7 +395,7 @@ export const SPRITES = [
     shadows: [{ x: 0, y: 0, blur: 8, color: 'rgba(0,0,0,0)' }],
   },
   // Red count badge (new postcards).
-  { name: 'badge_red', w: 26, h: 26, style: `border-radius:50%;border:3px solid ${NAVY};background:#FF6F6F` },
+  raisedDisc('badge_red', 26, 2, '#FF6F6F', '#C83A4C'),
 
   // ── Postcards collection (G5) ──
   // Small postcard in the grid (collected), and the dashed next-stop / locked slots.
@@ -415,6 +426,11 @@ export const SPRITES = [
   {
     name: 'tile_yellow', w: 48, h: 48,
     style: 'border:3px solid #FFFFFF;border-radius:14px;background:linear-gradient(180deg,#FFE98A 0%,#FFC83D 55%,#F2A500 100%)',
+    shadows: [
+      { inset: true, x: 0, y: -4, blur: 0, color: '#D48A00' },
+      { x: 0, y: 4, blur: 0, color: '#C07800' },
+    ],
+    inner: GLOSS(0.7, '30%', '12%', 2),
   },
   {
     name: 'progress_track', w: 40, h: 16,
@@ -497,10 +513,7 @@ export const SPRITES = [
     slice: { l: 4, r: 4, t: 3, b: 3 },
   })),
   // Coin with a navy rim (coins chip, G3).
-  {
-    name: 'coin_outlined', w: 28, h: 28,
-    style: `border-radius:50%;border:3px solid ${NAVY};background:radial-gradient(circle at 40% 35%,#FFFFFF 0 15%,#FFC83D 45%,#F0A400 100%)`,
-  },
+  raisedDisc('coin_outlined', 28, 2, 'radial-gradient(circle at 40% 35%,#FFFFFF 0 15%,#FFC83D 45%,#F0A400 100%)', '#D48A00', '', 0),
 
   icon('map', '0 0 24 24',
     '<path d="M2.5 5.5l6-2 7 2 6-2v15l-6 2-7-2-6 2z" fill="#BFE6FF" stroke="#2FA4E7" stroke-width="1.8" stroke-linejoin="round"/>' +
