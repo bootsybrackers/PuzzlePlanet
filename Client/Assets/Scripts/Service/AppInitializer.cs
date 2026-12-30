@@ -10,8 +10,10 @@ namespace PuzzleParty.Service
         {
             if (!isInitialized)
             {
-                // Configure all services once at app startup
-                ServiceLocator.GetInstance().Configure();
+                // Create the services once at app startup (the ServiceLocator constructor runs
+                // Configure). Calling Configure again here built every service twice, including
+                // two BackendSyncServices racing each other's login.
+                ServiceLocator.GetInstance();
 
                 isInitialized = true;
 

@@ -5,6 +5,13 @@ SERVER_IMAGE="bootsybrackers/puzzleparty-server"
 VPS_USER="administrator"
 VPS_HOST="slamdunkinteractive.com"
 
+# The server containers publish no ports: they sit on this Docker network with the Caddy
+# container, which terminates HTTPS and proxies to them by container name
+# (reverse_proxy puzzleparty-server-prod:8081 / puzzleparty-server-stage:8081). Nothing reaches
+# them over plain HTTP from outside. Caddy must be on this network
+# (docker network connect puzzleparty <caddy container>) before a deploy.
+DOCKER_NETWORK="puzzleparty"
+
 # Usage: ./deploy.sh <env> <version>
 ENV=$1
 VERSION=$2
@@ -21,12 +28,10 @@ TAG="v$VERSION"
 
 if [ "$ENV" = "prod" ]; then
   SERVER_CONTAINER="puzzleparty-server-prod"
-  SERVER_PORT=8081
   SERVER_DB="PuzzleParty"
   SERVER_URL="https://pp.slamdunkinteractive.com"
 elif [ "$ENV" = "stage" ]; then
   SERVER_CONTAINER="puzzleparty-server-stage"
-  SERVER_PORT=8082
   SERVER_DB="PuzzleParty-Stage"
   SERVER_URL="https://stage.pp.slamdunkinteractive.com"
 else
@@ -53,12 +58,13 @@ echo "==> Deploying $TAG to $ENV..."
 ssh $VPS_USER@$VPS_HOST << EOF
 
   echo "--- Deploying server ---"
+  sudo docker network inspect $DOCKER_NETWORK >/dev/null 2>&1 || sudo docker network create $DOCKER_NETWORK
   sudo docker pull $SERVER_IMAGE:$TAG
   sudo docker stop $SERVER_CONTAINER || true
   sudo docker rm $SERVER_CONTAINER || true
   sudo docker run -d --name $SERVER_CONTAINER \
     --restart unless-stopped \
-    -p $SERVER_PORT:8081 \
+    --network $DOCKER_NETWORK \
     -e MongoDB__ConnectionString="$MONGODB_CONNECTION_STRING" \
     -e MongoDB__DatabaseName="$SERVER_DB" \
     -e APP_VERSION="$TAG" \

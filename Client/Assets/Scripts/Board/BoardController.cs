@@ -277,7 +277,7 @@ namespace PuzzleParty.Board
 
             // Increment streak on win
             progressionService.IncrementStreak();
-            _ = backendSync?.SyncAsync();
+            // Saved locally only; BackendSyncService uploads it on its 10-minute cycle.
 
             // Recorded now rather than on Continue, so the menu still celebrates (and a map
             // completion still pays out) if the app is closed on the success screen.
@@ -359,7 +359,6 @@ namespace PuzzleParty.Board
         {
             backendSync?.TrackEvent("game_end", new Dictionary<string, string> { { "level", currentLevel.Id.ToString() }, { "end_reason", "fail" } });
             progressionService.ResetStreak();
-            _ = backendSync?.SyncAsync();
             sceneLoader.LoadMainMenu();
         }
 

@@ -43,5 +43,12 @@ namespace PuzzleParty.Service
             AppEnvironment.Prod => ProdServerUrl,
             _ => ProdServerUrl
         };
+
+        /// <summary>
+        /// True when requests may be sent: always HTTPS, except the Editor's local dev server.
+        /// </summary>
+        public static bool IsSecure =>
+            Current == AppEnvironment.Dev ||
+            ServerBaseUrl.StartsWith("https://", System.StringComparison.OrdinalIgnoreCase);
     }
 }

@@ -1,22 +1,32 @@
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using webapi.Auth;
 using webapi.Services;
 
 namespace webapi.Controllers
 {
+    /// <summary>
+    /// Players have no account: install issues a device token, and every other call is
+    /// authenticated by it (Authorization: Bearer). The user id always comes from the token.
+    /// </summary>
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize]
     public class UsersController : ControllerBase
     {
         private readonly IUserService _userService;
+        private readonly IConfiguration _config;
         private readonly ILogger<UsersController> _logger;
 
-        public UsersController(IUserService userService, ILogger<UsersController> logger)
+        public UsersController(IUserService userService, IConfiguration config, ILogger<UsersController> logger)
         {
             _userService = userService;
+            _config = config;
             _logger = logger;
         }
 
         [HttpPost("install")]
+        [AllowAnonymous]
         public async Task<ActionResult> Install([FromBody] InstallRequest request)
         {
             if (string.IsNullOrEmpty(request.DeviceId))
@@ -28,43 +38,53 @@ namespace webapi.Controllers
             return Ok(user);
         }
 
+        /// <summary>
+        /// With a token: returns the player's progression. Without one: a player from before
+        /// tokens sends their user id once and gets their token (while Auth:AllowLegacyClaim is
+        /// on, the default). A user id that already has a token is refused.
+        /// </summary>
         [HttpPost("login")]
-        public async Task<ActionResult> Login([FromBody] LoginRequest request)
+        [AllowAnonymous]
+        public async Task<ActionResult> Login([FromBody] LoginRequest? request)
         {
-            if (string.IsNullOrEmpty(request.UserId))
-                return BadRequest("UserId is required");
-
-            _logger.LogInformation("Login — userId={UserId}", request.UserId);
-            var user = await _userService.LoginAsync(request.UserId);
-            if (user == null)
+            if (User.Identity?.IsAuthenticated == true)
             {
-                _logger.LogWarning("Login — userId={UserId} not found", request.UserId);
+                var user = await _userService.LoginAsync(User.UserId());
+                if (user == null) return Unauthorized();
+                _logger.LogInformation("Login OK — userId={UserId}, level={Level}", user.UserId, user.LastBeatenLevel);
+                return Ok(user);
+            }
+
+            if (Request.Headers.Authorization.Count > 0)
+                return Unauthorized(); // a token was sent but did not match
+
+            if (!_config.GetValue("Auth:AllowLegacyClaim", true) || string.IsNullOrEmpty(request?.UserId))
+                return Unauthorized();
+
+            var claimed = await _userService.ClaimLegacyAsync(request.UserId);
+            if (claimed == null)
+            {
+                _logger.LogWarning("Legacy login — userId={UserId} not found", request.UserId);
                 return NotFound();
             }
-            _logger.LogInformation("Login OK — userId={UserId}, level={Level}", user.UserId, user.LastBeatenLevel);
-            return Ok(user);
+            if (claimed.Token == null)
+            {
+                _logger.LogWarning("Legacy login refused — userId={UserId} already has a token", request.UserId);
+                return Unauthorized();
+            }
+            _logger.LogInformation("Legacy login — issued token for userId={UserId}", claimed.UserId);
+            return Ok(claimed);
         }
 
         [HttpPost("sync")]
         public async Task<ActionResult> Sync([FromBody] SyncRequest request)
         {
-            if (string.IsNullOrEmpty(request.UserId))
-                return BadRequest("UserId is required");
-
+            string userId = User.UserId();
             _logger.LogInformation("Sync — userId={UserId}, level={Level}, coins={Coins}, streak={Streak}",
-                request.UserId, request.LastBeatenLevel, request.Coins, request.Streak);
+                userId, request.LastBeatenLevel, request.Coins, request.Streak);
 
-            var user = await _userService.SyncProgressionAsync(
-                request.UserId,
-                request.LastBeatenLevel,
-                request.Coins,
-                request.Streak);
-
-            if (user == null)
-            {
-                _logger.LogWarning("Sync — userId={UserId} not found", request.UserId);
-                return NotFound();
-            }
+            var user = await _userService.SyncProgressionAsync(userId, request.LastBeatenLevel, request.Coins, request.Streak);
+            if (user == null) return Unauthorized();
             _logger.LogInformation("Sync OK — userId={UserId}", user.UserId);
             return Ok(user);
         }
@@ -77,12 +97,12 @@ namespace webapi.Controllers
 
     public class LoginRequest
     {
-        public string UserId { get; set; } = null!;
+        public string? UserId { get; set; }
     }
 
+    /// <summary>The user id is taken from the token; a userId field in the body is ignored.</summary>
     public class SyncRequest
     {
-        public string UserId { get; set; } = null!;
         public int LastBeatenLevel { get; set; }
         public int Coins { get; set; }
         public int Streak { get; set; }
