@@ -1,0 +1,77 @@
+World Puzzle Game — 50 Chapters, 600 Puzzles
+
+Phase 1 – Around the World
+
+1.  European Classics: Paris, Rome, London, Vienna, Prague, Barcelona, Berlin, Amsterdam, Brussels, Budapest, Lisbon, Copenhagen.
+2.  American Pearls: New York, Los Angeles, Chicago, San Francisco, Miami, Boston, Washington D.C., Las Vegas, Seattle, Philadelphia, San Diego, New Orleans.
+3.  South America Capitals: Buenos Aires, Brasília, Lima, Bogotá, Santiago, Quito, Caracas, Montevideo, Asunción, Georgetown, Paramaribo, Sucre.
+4.  Asian Wonders: Tokyo, Beijing, Seoul, Bangkok, Singapore, Hong Kong, Kuala Lumpur, New Delhi, Jakarta, Manila, Taipei, Hanoi.
+5.  African Treasures: Cairo, Cape Town, Nairobi, Marrakech, Casablanca, Tunis, Dakar, Addis Ababa, Accra, Johannesburg, Algiers, Lagos.
+6.  Oceanian Adventures: Sydney, Melbourne, Auckland, Wellington, Brisbane, Perth, Adelaide, Canberra, Christchurch, Hobart, Suva, Port Moresby.
+7.  Middle Eastern Marvels: Dubai, Abu Dhabi, Doha, Riyadh, Muscat, Amman, Beirut, Istanbul, Jerusalem, Baghdad, Tehran, Kuwait City.
+
+Phase 2 – Exploring the Regions
+
+8.  Nordic Dreams: Stockholm, Oslo, Helsinki, Reykjavik, Copenhagen, Bergen, Gothenburg, Malmö, Aarhus, Turku, Trondheim, Rovaniemi.
+9.  Caribbean Paradise: Havana, Kingston, Nassau, San Juan, Santo Domingo, Bridgetown, Port of Spain, Castries, Roseau, Basseterre, Kingstown, St. George’s.
+10. Southeast Asian Secrets: Bangkok, Hanoi, Ho Chi Minh City, Phnom Penh, Siem Reap, Vientiane, Yangon, Chiang Mai, George Town, Malacca, Denpasar, Da Nang.
+11. Mediterranean Magic: Athens, Naples, Marseille, Nice, Dubrovnik, Valencia, Palermo, Split, Antalya, Genoa, Bari, Thessaloniki.
+12. Canadian Discoveries: Toronto, Vancouver, Montreal, Ottawa, Calgary, Edmonton, Quebec City, Winnipeg, Halifax, Victoria, Saskatoon, St. John’s.
+13. Indian Odyssey: Mumbai, New Delhi, Jaipur, Agra, Varanasi, Kolkata, Chennai, Bengaluru, Hyderabad, Udaipur, Jodhpur, Kochi.
+14. South American Gems: Rio de Janeiro, São Paulo, Cusco, Medellín, Cartagena, Salvador, Recife, Valparaíso, Guayaquil, Córdoba, Arequipa, Mendoza.
+15. Eastern European Charm: Warsaw, Kraków, Bucharest, Sofia, Belgrade, Zagreb, Sarajevo, Skopje, Tirana, Chișinău, Kyiv, Lviv.
+16. North African Mysteries: Marrakech, Fez, Casablanca, Rabat, Tangier, Algiers, Oran, Tunis, Sfax, Tripoli, Benghazi, Alexandria.
+17. East Asian Heritage: Kyoto, Osaka, Nara, Xi’an, Hangzhou, Suzhou, Chengdu, Gyeongju, Busan, Kanazawa, Fukuoka, Tainan.
+18. Iberian Escape: Madrid, Barcelona, Lisbon, Porto, Seville, Granada, Bilbao, Málaga, Zaragoza, Coimbra, Faro, Salamanca.
+19. Central American Journey: Guatemala City, Antigua Guatemala, Belize City, San Salvador, Santa Ana, Tegucigalpa, San Pedro Sula, Managua, Granada (Nicaragua), San José, Liberia, Panama City.
+20. Central Asian Crossroads: Samarkand, Bukhara, Tashkent, Almaty, Astana, Bishkek, Dushanbe, Ashgabat, Khiva, Osh, Turkistan, Mary.
+
+Phase 3 – Nature and Geography
+
+21. Island Escapes: Honolulu, Malé, Port Louis, Victoria (Seychelles), Papeete, Hilo, Funchal, Ponta Delgada, Las Palmas, Santa Cruz de Tenerife, Naha, Rhodes.
+22. Desert Mirages: Phoenix, Las Vegas, Dubai, Riyadh, Doha, Abu Dhabi, Muscat, Tucson, Alice Springs, Yazd, Jaisalmer, Palm Springs.
+23. Mountain Hideaways: La Paz, Kathmandu, Thimphu, Innsbruck, Cusco, Quito, Lhasa, Pokhara, Shimla, Aspen, Davos, Chamonix.
+24. Frozen Frontiers: Tromsø, Nuuk, Longyearbyen, Yellowknife, Anchorage, Fairbanks, Murmansk, Norilsk, Yakutsk, Iqaluit, Rovaniemi, Kiruna.
+25. Along the Rivers: Paris, London, Budapest, Vienna, Cairo, Prague, Cologne, Lyon, Bangkok, Shanghai, New Orleans, Dresden.
+26. Harbors of the World: Hamburg, Rotterdam, Singapore, Hong Kong, Vancouver, Busan, Antwerp, Genoa, Marseille, Durban, Southampton, Yokohama.
+27. Tropical Getaways: Cancún, Phuket, Cairns, Honolulu, Nha Trang, Cartagena, Salvador, Mombasa, Port Louis, Kota Kinabalu, Puerto Vallarta, Denpasar.
+28. Lakeside Living: Geneva, Lucerne, Zurich, Lausanne, Lugano, Chicago, Toronto, Milwaukee, Queenstown, Como, Ohrid, Entebbe.
+29. Beneath the Volcanoes: Naples, Catania, Reykjavik, Hilo, Kagoshima, Yogyakarta, Antigua Guatemala, Quito, Arequipa, Goma, Pasto, Legazpi.
+30. Into the Wild: Arusha, Livingstone, Victoria Falls, Windhoek, Maun, Kasane, Puerto Natales, Ushuaia, Whitehorse, Fairbanks, Iquitos, Manaus.
+
+Phase 4 – Through History
+
+31. Ancient Civilizations: Athens, Rome, Luxor, Giza, Jerusalem, Alexandria, Cusco, Xi’an, Varanasi, Damascus, Byblos, Cholula.
+32. The Silk Road: Xi’an, Kashgar, Samarkand, Bukhara, Tashkent, Dunhuang, Turpan, Herat, Balkh, Nishapur, Aleppo, Tabriz.
+33. Renaissance Wonders: Florence, Venice, Milan, Rome, Siena, Pisa, Verona, Padua, Bologna, Ferrara, Mantua, Urbino.
+34. Medieval Mysteries: Bruges, Tallinn, Carcassonne, York, Rothenburg ob der Tauber, Toledo, Siena, Český Krumlov, Dubrovnik, Visby, Ghent, Ávila.
+35. Castles and Kingdoms: Edinburgh, Windsor, Salzburg, Prague, Heidelberg, Sintra, Kraków, Bratislava, Himeji, Matsumoto, Segovia, Luxembourg City.
+36. Colonial Crossroads: Havana, Cartagena, Manila, Cape Town, Hanoi, Macau, Pondicherry, Luang Prabang, Malacca, George Town, Galle, San Juan.
+37. Sacred Destinations: Vatican City, Mecca, Jerusalem, Varanasi, Lhasa, Amritsar, Medina, Bodh Gaya, Canterbury, Kandy, Santiago de Compostela, Najaf.
+38. Cities Reborn: Warsaw, Hiroshima, Berlin, Beirut, Skopje, Rotterdam, Dresden, Lisbon, San Francisco, Chicago, Coventry, Kobe.
+39. Architectural Icons: Barcelona, Brasília, Dubai, Chicago, Paris, Rome, Sydney, Chandigarh, Rotterdam, Copenhagen, Baku, Abu Dhabi.
+40. Forgotten Worlds: Pompeii, Petra, Pripyat, Herculaneum, Palmyra, Ephesus, Persepolis, Babylon, Tikal, Machu Picchu, Merv, Troy.
+
+Phase 5 – Culture and Special Themes
+
+41. Musical Journeys: Vienna, Nashville, Liverpool, New Orleans, Memphis, Detroit, Leipzig, Havana, Kingston, Seoul, Berlin, Buenos Aires.
+42. A Taste of the World: Paris, Tokyo, Bangkok, Lyon, Naples, Istanbul, Mexico City, Osaka, Hanoi, Bologna, Lima, Chengdu.
+43. Fashion Capitals: Paris, Milan, New York, London, Tokyo, Seoul, Barcelona, Los Angeles, Copenhagen, Antwerp, Florence, Stockholm.
+44. Lights, Camera, Action!: Los Angeles, Mumbai, London, Vancouver, Atlanta, Toronto, Paris, Rome, Seoul, Hong Kong, Sydney, Wellington.
+45. Festival Fever: Rio de Janeiro, Munich, Venice, New Orleans, Pamplona, Edinburgh, Valencia, Pushkar, Basel, Cannes, Harbin, Chiang Mai.
+46. Cities of Tomorrow: Singapore, Dubai, Tokyo, Seoul, Shenzhen, Shanghai, Hong Kong, Doha, Abu Dhabi, San Francisco, Osaka, Songdo.
+47. Colorful Corners: Chefchaouen, Jodhpur, Jaipur, Guanajuato, Valparaíso, Willemstad, Cartagena, Bergen, Colmar, Izamal, Salvador, Campeche.
+48. Hidden European Gems: Ljubljana, Riga, Vilnius, Plovdiv, Kotor, Mostar, Sibiu, Tartu, Kaunas, Graz, Trieste, Annecy.
+49. Roads Less Traveled: Tbilisi, Yerevan, Baku, Ulaanbaatar, Batumi, Kutaisi, Muscat, Kigali, Maputo, Luang Prabang, Samarkand, Dili.
+50. The Grand World Tour: Paris, New York, Rio de Janeiro, Cairo, Tokyo, Sydney, London, Rome, Beijing, Cape Town, Dubai, Buenos Aires.
+
+Overall game progression
+
+-   Chapters 1–7: Around the World — famous and recognizable destinations.
+-   Chapters 8–20: Regional Exploration — discovering new countries and cultures.
+-   Chapters 21–30: Nature & Geography — visually distinctive environments.
+-   Chapters 31–40: History & Heritage — mystery and historical discovery.
+-   Chapters 41–49: Culture & Special Themes — creative and varied experiences.
+-   Chapter 50: Grand Finale — celebrating the entire journey.
+
+Notes: The Middle East is treated as a separate travel region. Antarctica is excluded because it has no conventional cities. Some destinations are historical settlements or smaller towns. Repeated cities are retained from the original chapter plan.

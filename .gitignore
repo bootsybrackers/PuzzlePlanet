@@ -52,3 +52,6 @@ Client/ios/
 Client/.utmp/
 
 # Docker
+
+# Level designer: Codex picture cache (the pictures themselves live in Resources/Levels)
+design/levels/generated/
