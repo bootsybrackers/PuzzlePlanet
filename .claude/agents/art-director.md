@@ -81,6 +81,18 @@ folder). That rebuilds the scenes, so restore them and the fonts afterwards with
 `git checkout -- Client/Assets/Scenes Client/Assets/UI/Fonts "Client/Assets/TextMesh Pro"`.
 Otherwise review the parts and say which screens you could not see.
 
+## Showing a direction (concepts)
+
+When the user wants to see what a direction would look like, make concept images with Codex:
+write a JSON list of concepts and run `python3 tools/art-director/concept.py <file> --jobs 3`
+(about a minute per image; images land in `design/art/concepts/`, not in git). The best
+concepts restyle a real capture: pass `refs` with a screenshot from `design/art/screens/` and
+say in the prompt what to keep (the layout, every text and number, the city picture, the
+palette) and what to change (the depth, gloss, edges, shadows), with the spec's numbers in
+plain words. Do single assets (padlock, chains, ice, icons) on a plain background, square.
+Look at each result; redo any that changed the layout or text, or added lettering. Concepts
+are mood pictures: say so when you show them, and turn an agreed look into `kit.mjs` specs.
+
 ## Establishing the style (first run, or when asked)
 
 Write `design/art/STYLE.md` from what is there, not from taste: find the look most of the game

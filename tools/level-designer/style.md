@@ -1,8 +1,8 @@
 # Puzzle Planet picture style
 
-Every level is one city, shown as a postcard. Chapters 1–3 are all photographs (see
-`Client/Assets/Resources/Levels/level25` to `level36`); from chapter 4 on, photos mix with
-painted and drawn postcards:
+Every level is one city, shown as a postcard. Chapters 1–2 (levels 1–24) are vintage
+paintings and chapter 3 (levels 25–36) is photographs; from chapter 4 on, photos mix with
+painted and drawn postcards. The game's overall look is in `design/art/STYLE.md`.
 
 - **A postcard, photographed or painted** (`medium`): a crisp modern photo, a vintage 1970s
   photo postcard, a watercolour, a storybook gouache, an ink sketch with colour washes, a
