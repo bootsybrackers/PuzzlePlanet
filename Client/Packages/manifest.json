@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "com.coplaydev.unity-mcp": "file:/Users/andreas/Development/projects/unity-mcp/MCPForUnity",
+    "com.coplaydev.unity-mcp": "https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#v10.4.0",
     "com.unity.2d.sprite": "1.0.0",
     "com.unity.collab-proxy": "2.11.4",
     "com.unity.device-simulator.devices": "1.0.1",
