@@ -12,46 +12,60 @@
 
 export const NAVY = '#17325C';
 
-const GLOSS = (alpha = 0.75, height = '30%', inset = '8%') =>
-  `<div style="position:absolute;left:${inset};right:${inset};top:3px;height:${height};border-radius:999px;` +
+const GLOSS = (alpha = 0.75, height = '30%', inset = '8%', top = 3) =>
+  `<div style="position:absolute;left:${inset};right:${inset};top:${top}px;height:${height};border-radius:999px;` +
   `background:linear-gradient(180deg,rgba(255,255,255,${alpha}),rgba(255,255,255,0))"></div>`;
 
 // Vertical slices: keep almost all of the height in the top/bottom borders so the vertical
 // gradient is preserved; only a 2px band in the middle stretches.
 const vslice = (h) => { const t = Math.floor(h / 2) - 1; return { t, b: h - t - 2 }; };
 
-// Glossy "chunky" button bodies: no outline (the mockups' navy border was dropped), vertical
-// gradient, darker inner bottom edge, a solid 3D edge below in a darker shade of the button's
-// own colour, optional soft shadow. `edge` is also the label shadow colour (KitFactory.ButtonEdge).
+// Glossy "chunky" button bodies (design/art/STYLE.md, "Buttons" and "States"): no outline,
+// a vertical gradient face, a white top rim, a gloss band, a darker inner bottom, a solid edge
+// below in a darker shade of the button's own colour, and a soft navy contact shadow.
+// `edge` is also the label shadow colour (KitFactory.ButtonEdge). Grey is the disabled set.
 const BUTTON_COLORS = {
-  green:  { grad: ['#7CF06A', '#3DDC6A', '#2BBF55'], inset: '#23A247', edge: '#1C9A44', topInset: true },
-  yellow: { grad: ['#FFE98A', '#FFC83D', '#F2A500'], inset: '#D48A00', edge: '#C07800', gloss: 0.75 },
-  red:    { grad: ['#FFA8A0', '#FF6F6F', '#E9505E'], inset: '#C83A4C', edge: '#B02E42', gloss: 0.75 },
+  green:  { grad: ['#7CF06A', '#3DDC6A', '#2BBF55'], inset: '#23A247', edge: '#1C9A44', gloss: 0.7 },
+  yellow: { grad: ['#FFE98A', '#FFC83D', '#F2A500'], inset: '#D48A00', edge: '#C07800', gloss: 0.7 },
+  red:    { grad: ['#FFA8A0', '#FF6F6F', '#E9505E'], inset: '#C83A4C', edge: '#B02E42', gloss: 0.7 },
   purple: { grad: ['#C3A2FF', '#9566EC', '#7446D6'], inset: '#5E33B8', edge: '#4E28A0', gloss: 0.7 },
-  blue:   { grad: ['#8FD8FF', '#3FB2F0', '#2392D6'], inset: '#1A78B5', edge: '#13659C', gloss: 0.75 },
+  blue:   { grad: ['#8FD8FF', '#3FB2F0', '#2392D6'], inset: '#1A78B5', edge: '#13659C', gloss: 0.7 },
+  grey:   { grad: ['#E4EAF1', '#C9D3DE', '#AEBBCA'], inset: '#97A6B8', edge: '#7F8EA1', gloss: 0.5 },
 };
 
-function button(color, size) {
-  const c = BUTTON_COLORS[color];
-  // big: Play / Continue / boosters / Postcards (h78). medium: moves card, result chips, back (h54-58).
-  const s = size === 'big'
-    ? { h: 78, r: 22, inset: 9, drop: 9, soft: { y: 16, blur: 18, a: 0.35 }, glossH: '30%' }
-    : { h: 56, r: 18, inset: 7, drop: 6, soft: null, glossH: '28%' };
-  const shadows = [];
-  if (c.topInset) shadows.push({ inset: true, x: 0, y: 5, blur: 0, color: 'rgba(255,255,255,0.5)' });
-  shadows.push({ inset: true, x: 0, y: -s.inset, blur: 0, color: c.inset });
-  shadows.push({ x: 0, y: s.drop, blur: 0, color: c.edge });
-  if (s.soft) shadows.push({ x: 0, y: s.soft.y, blur: s.soft.blur, color: `rgba(23,50,92,${s.soft.a})` });
+const BUTTON_SIZES = {
+  // big: Play / Continue / boosters / Postcards. medium: moves card, result chips, Back, Give up.
+  big:    { h: 78, r: 22, rim: 3, inset: 8, edge: 12, soft: { y: 18, blur: 16, a: 0.35 } },
+  medium: { h: 56, r: 18, rim: 2, inset: 6, edge: 8,  soft: { y: 12, blur: 10, a: 0.25 } },
+};
+
+// Pressed: the face sinks (KitButtonPress moves it down by edge - 3), leaving a 3px edge and a
+// tight shadow. The resting contact shadow stays in the list, invisible, so the pressed sprite
+// has the same margins as the resting one and can be swapped in place.
+function button(color, size, pressed = false) {
+  const c = BUTTON_COLORS[color], s = BUTTON_SIZES[size];
+  const restShadow = { x: 0, y: s.soft.y, blur: s.soft.blur };
+  const shadows = [
+    { inset: true, x: 0, y: s.rim, blur: 0, color: 'rgba(255,255,255,0.55)' },
+    { inset: true, x: 0, y: -(pressed ? 5 : s.inset), blur: 0, color: c.inset },
+    { x: 0, y: pressed ? 3 : s.edge, blur: 0, color: c.edge },
+    pressed
+      ? { x: 0, y: 5, blur: 6, spread: -1, color: 'rgba(23,50,92,0.2)' }
+      : { ...restShadow, color: `rgba(23,50,92,${s.soft.a})` },
+  ];
+  if (pressed) shadows.push({ ...restShadow, color: 'rgba(0,0,0,0)' });
   return {
-    name: `btn_${size}_${color}`,
+    name: `btn_${size}_${color}${pressed ? '_pressed' : ''}`,
     w: 100, h: s.h,
     style: `border-radius:${s.r}px;` +
       `background:linear-gradient(180deg,${c.grad[0]} 0%,${c.grad[1]} 55%,${c.grad[2]} 100%)`,
     shadows,
-    inner: c.gloss ? GLOSS(c.gloss, s.glossH) : '',
+    inner: GLOSS(c.gloss, '34%', '7%', 4),
     slice: { l: s.r + 4, r: s.r + 4, ...vslice(s.h) },
   };
 }
+
+const PRESSABLE = ['green', 'yellow', 'red', 'purple', 'blue'];
 
 // Pill with a navy border (tags, badges, map tabs, "Tap anywhere to start").
 function outlinedPill(name, bg, drop) {
@@ -74,7 +88,8 @@ function icon(name, viewBox, body, size = 48) {
 }
 
 export const SPRITES = [
-  ...['green', 'yellow', 'red', 'purple', 'blue'].flatMap((c) => [button(c, 'big'), button(c, 'medium')]),
+  ...PRESSABLE.flatMap((c) => ['big', 'medium'].flatMap((z) => [button(c, z), button(c, z, true)])),
+  button('grey', 'big'), button('grey', 'medium'),
 
   // White card: board frame (G2), streak card (G3), postcard grid (G5).
   {

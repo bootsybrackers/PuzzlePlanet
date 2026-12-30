@@ -290,6 +290,7 @@ namespace PuzzleParty.EditorTools.UIKit
             "red" => UIColors.Hex("B02E42"),
             "purple" => UIColors.Hex("4E28A0"),
             "blue" => UIColors.Hex("13659C"),
+            "grey" => UIColors.Hex("7F8EA1"),
             _ => throw new System.ArgumentOutOfRangeException(nameof(color), color, "No kit button colour"),
         };
 
@@ -337,14 +338,27 @@ namespace PuzzleParty.EditorTools.UIKit
             hit.color = Color.clear;
             root.GetComponent<CanvasRenderer>().cullTransparentMesh = true;
 
-            Image body = KitImage(root, $"btn_{size.ToString().ToLowerInvariant()}_{color}");
+            string sprite = $"btn_{size.ToString().ToLowerInvariant()}";
+            Image body = KitImage(root, $"{sprite}_{color}");
 
+            // Pressed and disabled are their own sprites (design/art/STYLE.md, "States"); they
+            // share the resting sprite's margins, so they swap in place.
             var button = root.gameObject.AddComponent<UnityEngine.UI.Button>();
             button.targetGraphic = body;
-            ColorBlock colors = button.colors;
-            colors.disabledColor = new Color(0.75f, 0.75f, 0.75f, 1f);
-            button.colors = colors;
-            root.gameObject.AddComponent<KitButtonPress>();
+            button.transition = Selectable.Transition.SpriteSwap;
+            button.spriteState = new SpriteState
+            {
+                pressedSprite = Sprite($"{sprite}_{color}_pressed"),
+                disabledSprite = Sprite($"{sprite}_grey"),
+            };
+
+            // The face sinks into its edge while held: 12 - 3 on big buttons, 8 - 3 on medium.
+            var press = root.gameObject.AddComponent<KitButtonPress>();
+            var so = new SerializedObject(press);
+            so.FindProperty("sinkDistance").floatValue = big ? 9f : 5f;
+            so.FindProperty("disabledLabelMaterial").objectReferenceValue =
+                ButtonLabelMaterial(KitFont.LuckiestGuy, "grey");
+            so.ApplyModifiedPropertiesWithoutUndo();
 
             if (label != null)
             {
