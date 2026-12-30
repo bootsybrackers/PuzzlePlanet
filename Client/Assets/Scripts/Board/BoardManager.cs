@@ -12,6 +12,10 @@ namespace PuzzleParty.Board
     {
         private Level level;
 
+        // One generator for every scramble: on Mono, new Random() is seeded from the clock, so
+        // two made in the same millisecond (a rescramble) would give the same board.
+        private static readonly System.Random Rng = new System.Random();
+
         private BoardTile[][] board;
         private BoardTile[][] initialBoard; // Board before scrambling
         private int movesLeft;
@@ -69,14 +73,23 @@ namespace PuzzleParty.Board
             // Store initial board state (complete image, no holes)
             initialBoard = CloneBoard(board);
 
-            // Scramble (mode-specific)
-            if (level.GameMode == GameMode.Switch)
-                ScrambleBoardSwitch();
-            else
-                ScrambleBoard();
+            // Scramble (mode-specific), then lock the tiles at the locked POSITIONS. A scramble
+            // can leave the holes walled in by locked tiles so that 4 tiles can never be put
+            // right and the locks never open; scramble again until that isn't the case.
+            for (int attempt = 0; ; attempt++)
+            {
+                if (level.GameMode == GameMode.Switch)
+                    ScrambleBoardSwitch();
+                else
+                    ScrambleBoard();
 
-            // Apply locks to tiles at locked POSITIONS (after scramble)
-            ApplyLocksToPositions();
+                ApplyLocksToPositions();
+
+                if (level.GameMode == GameMode.Switch || !LocksTrapHoles() || attempt >= 50)
+                    break;
+                Debug.Log("Scramble walled the holes in behind locks; scrambling again");
+                board = CloneBoard(initialBoard);
+            }
 
             // Apply ice to all tiles in ice rows (after scramble)
             ApplyIceToRows();
@@ -180,7 +193,7 @@ namespace PuzzleParty.Board
         private void ScrambleSection(List<int> rowIndices)
         {
             var rowSet = new HashSet<int>(rowIndices);
-            System.Random rnd = new System.Random();
+            System.Random rnd = Rng;
 
             int tilesInSection = 0;
             foreach (int r in rowIndices)
@@ -328,7 +341,7 @@ namespace PuzzleParty.Board
 
         private void ScrambleSectionSwitch(List<int> rowIndices)
         {
-            System.Random rnd = new System.Random();
+            System.Random rnd = Rng;
 
             List<(int row, int col)> positions = new List<(int row, int col)>();
             foreach (int r in rowIndices)
@@ -795,6 +808,45 @@ namespace PuzzleParty.Board
                     }
                 }
             }
+        }
+
+        /// <summary>
+        /// True when the locks can never open: the cells the holes can reach (through tiles that
+        /// can move) hold too few tiles whose own spot is also reachable to bring the correct
+        /// count to 4. Tiles in the iced rows count as walls (ice is applied after this).
+        /// </summary>
+        private bool LocksTrapHoles()
+        {
+            if (level.LockedTiles == null || level.LockedTiles.Count == 0)
+                return false;
+
+            HashSet<int> iceRowSet = GetIceRowSet();
+            int rows = board.Length, cols = board[0].Length;
+            bool Open(int r, int c) => board[r][c] == null || (!board[r][c].IsLocked && !iceRowSet.Contains(r));
+
+            var reach = new bool[rows, cols];
+            var todo = new Stack<(int r, int c)>();
+            for (int r = 0; r < rows; r++)
+                for (int c = 0; c < cols; c++)
+                    if (board[r][c] == null) todo.Push((r, c));
+            while (todo.Count > 0)
+            {
+                var (r, c) = todo.Pop();
+                if (r < 0 || r >= rows || c < 0 || c >= cols || reach[r, c] || !Open(r, c)) continue;
+                reach[r, c] = true;
+                todo.Push((r + 1, c)); todo.Push((r - 1, c)); todo.Push((r, c + 1)); todo.Push((r, c - 1));
+            }
+
+            int possible = 0;
+            for (int r = 0; r < rows; r++)
+                for (int c = 0; c < cols; c++)
+                {
+                    BoardTile tile = board[r][c];
+                    if (tile == null) continue;
+                    if (reach[r, c] ? reach[tile.Row, tile.Column] : tile.Row == r && tile.Column == c)
+                        possible++;
+                }
+            return possible < 4;
         }
 
         /// <summary>
