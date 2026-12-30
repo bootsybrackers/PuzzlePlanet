@@ -201,6 +201,23 @@ function icon(name, viewBox, body, size = 48) {
   };
 }
 
+// A shaded icon shape (STYLE §3): the fill, a darker band over the lower 35% of its box and a
+// white 80% highlight spot at the top left (both clipped to the shape), then the navy outline.
+// `el` is a bare element such as '<path d="..."/>'; box = [x, y, w, h]; spot = [cx, cy, rx, ry].
+let shapeId = 0;
+function shaded(el, fill, shade, box, spot, sw = 2, transform = '') {
+  const id = `s${shapeId++}`;
+  const at = (attrs) => el.replace(/\/>$/, ` ${attrs}/>`);
+  const [x, y, w, h] = box;
+  return `<g${transform ? ` transform="${transform}"` : ''}>` +
+    `<clipPath id="${id}">${el}</clipPath>` +
+    at(`fill="${fill}"`) +
+    `<g clip-path="url(#${id})"><rect x="${x - 1}" y="${y + h * 0.65}" width="${w + 2}" height="${h}" fill="${shade}"/>` +
+    (spot ? `<ellipse cx="${spot[0]}" cy="${spot[1]}" rx="${spot[2]}" ry="${spot[3]}" fill="#FFFFFF" fill-opacity="0.8"/>` : '') +
+    '</g>' +
+    at(`fill="none" stroke="${NAVY}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round"`) + '</g>';
+}
+
 export const SPRITES = [
   padlockChains(['tl', 'tr', 'br', 'bl'], 'Resources/Images/chains.png'),
   padlockChains(['tr', 'br', 'bl'], 'Resources/Images/chains_3.png'),
@@ -516,8 +533,8 @@ export const SPRITES = [
   raisedDisc('coin_outlined', 28, 2, 'radial-gradient(circle at 40% 35%,#FFFFFF 0 15%,#FFC83D 45%,#F0A400 100%)', '#D48A00', '', 0),
 
   icon('map', '0 0 24 24',
-    '<path d="M2.5 5.5l6-2 7 2 6-2v15l-6 2-7-2-6 2z" fill="#BFE6FF" stroke="#2FA4E7" stroke-width="1.8" stroke-linejoin="round"/>' +
-    '<path d="M8.5 3.5v15M15.5 5.5v15" stroke="#2FA4E7" stroke-width="1.5"/>'),
+    shaded('<path d="M2.5 5.5l6-2 7 2 6-2v15l-6 2-7-2-6 2z"/>', '#BFE6FF', '#8FD8FF', [2.5, 3.5, 19, 17], [5.5, 7.5, 1.6, 1.1]) +
+    `<path d="M8.5 3.5v15M15.5 5.5v15" stroke="${NAVY}" stroke-width="2" stroke-linecap="round"/>`),
   icon('plane', '0 0 24 24',
     '<path d="M2.5 13.5l3-1 3 2 4-1.5-5-6 2.5-.8 7 5 4-1.4c1.2-.4 2.3.6 1.9 1.7-.2.5-.6.9-1.1 1.1L5.5 18z" fill="#FFFFFF"/>'),
   icon('lock', '0 0 24 24',
@@ -527,27 +544,28 @@ export const SPRITES = [
     '<rect x="5" y="11" width="14" height="10" rx="2.5" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>' +
     '<path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>'),
   icon('eye', '0 0 24 24',
-    `<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" fill="#FFFFFF" stroke="${NAVY}" stroke-width="2" stroke-linejoin="round"/>` +
+    shaded('<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/>', '#FFFFFF', '#DCE4EE', [2, 5, 20, 14], null) +
     `<circle cx="12" cy="12" r="3.6" fill="${NAVY}"/><circle cx="13.2" cy="10.8" r="1.1" fill="#FFFFFF"/>`),
   icon('free_move', '0 0 24 24',
     `<g fill="none" stroke="${NAVY}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">` +
     '<path d="M12 3v18M3 12h18"/><path d="M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/>' +
-    `<rect x="9" y="9" width="6" height="6" rx="1" fill="#FF6F6F" stroke="${NAVY}"/></g>`),
+    '</g>' + shaded('<rect x="9" y="9" width="6" height="6" rx="1"/>', '#FF6F6F', '#E9505E', [9, 9, 6, 6], [10.7, 10.6, 1, 0.7], 2.2)),
   icon('flame', '0 0 24 24',
-    `<path d="M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-2.5 1.2-4 2.5-5 .2 1.6.9 2.6 2 3 .3-3.4-.7-6.2.5-9z" fill="#FFC83D" stroke="${NAVY}" stroke-width="1.8" stroke-linejoin="round"/>` +
-    '<path d="M12 13c.8 1.5 2.5 2 2.5 4a2.5 2.5 0 0 1-5 0c0-1.2.8-2 1.5-2.5 0 .8.4 1.3 1 1.5 0-1.2-.3-2 0-3z" fill="#FF6F6F"/>'),
+    shaded('<path d="M12 2c1 4 5 5.5 5 11a5 5 0 0 1-10 0c0-2.5 1.2-4 2.5-5 .2 1.6.9 2.6 2 3 .3-3.4-.7-6.2.5-9z"/>', '#FFC83D', '#F2A500', [7, 2, 10, 16], [9.6, 11, 1.1, 1.6]) +
+    '<path d="M12 13c.8 1.5 2.5 2 2.5 4a2.5 2.5 0 0 1-5 0c0-1.2.8-2 1.5-2.5 0 .8.4 1.3 1 1.5 0-1.2-.3-2 0-3z" fill="#FF6F6F"/>' +
+    '<path d="M9.6 17.8a2.5 2.5 0 0 0 4.8 0z" fill="#E9505E"/>'),
   icon('check', '0 0 24 24',
     '<path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'),
   icon('chevron_left', '0 0 24 24',
     '<path d="M15 5l-7 7 7 7" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>'),
   icon('plane_red', '0 0 24 24',
-    `<path d="M2.5 13.5l3-1 3 2 4-1.5-5-6 2.5-.8 7 5 4-1.4c1.2-.4 2.3.6 1.9 1.7-.2.5-.6.9-1.1 1.1L5.5 18z" fill="#FF6F6F" stroke="${NAVY}" stroke-width="1.6" stroke-linejoin="round"/>`),
+    shaded('<path d="M2.5 13.5l3-1 3 2 4-1.5-5-6 2.5-.8 7 5 4-1.4c1.2-.4 2.3.6 1.9 1.7-.2.5-.6.9-1.1 1.1L5.5 18z"/>', '#FF6F6F', '#E9505E', [2.5, 6.2, 19, 11.8], [10.2, 8.6, 1.3, 0.8])),
   icon('mountain', '0 0 30 26',
-    `<path d="M2 24 L10 8 L15 15 L19 10 L28 24 Z" fill="#3DDC6A" stroke="${NAVY}" stroke-width="1.6" stroke-linejoin="round"/>` +
-    `<circle cx="22" cy="6" r="3.5" fill="#FFC83D" stroke="${NAVY}" stroke-width="1.4"/>`),
+    shaded('<circle cx="22" cy="6" r="3.5"/>', '#FFC83D', '#F2A500', [18.5, 2.5, 7, 7], [20.9, 4.9, 1, 0.8]) +
+    shaded('<path d="M2 24 L10 8 L15 15 L19 10 L28 24 Z"/>', '#3DDC6A', '#2BBF55', [2, 8, 26, 16], [9.4, 12.6, 1.1, 1.7])),
   icon('postcards', '0 0 26 24',
-    `<rect x="2" y="6" width="20" height="14" rx="1.5" fill="#FF8FA3" stroke="${NAVY}" stroke-width="1.6" transform="rotate(-8 12 13)"/>` +
-    '<rect x="4" y="4" width="20" height="14" rx="1.5" fill="#FFFFFF" stroke="#2FA4E7" stroke-width="1.6"/>' +
-    `<rect x="17" y="6.5" width="4.5" height="5" fill="#FF6B6B" stroke="${NAVY}" stroke-width="0.8"/>` +
-    '<path d="M14 6.5v9M6.5 9h5M6.5 12h5M6.5 15h4" stroke="#2FA4E7" stroke-width="1.2" stroke-linecap="round"/>'),
+    shaded('<rect x="2" y="7" width="19" height="13.5" rx="1.5"/>', '#FF6F6F', '#E9505E', [2, 7, 19, 13.5], null, 2, 'rotate(-8 12 13)') +
+    shaded('<rect x="5" y="4" width="19" height="13.5" rx="1.5"/>', '#FFFFFF', '#DCE4EE', [5, 4, 19, 13.5], null) +
+    `<rect x="17.3" y="6.6" width="4.2" height="4.8" rx=".6" fill="#FF6F6F" stroke="${NAVY}" stroke-width="1.3"/>` +
+    '<path d="M14.6 6.8v8.2M7.8 9h4.4M7.8 11.8h4.4M7.8 14.6h3.2" stroke="#2FA4E7" stroke-width="1.4" stroke-linecap="round"/>'),
 ];
