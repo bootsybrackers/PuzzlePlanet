@@ -25,7 +25,7 @@ namespace PuzzleParty.Board.Effects
                 }
                 darkOverlayRenderer.sprite = whiteSquare;
                 darkOverlayRenderer.sortingOrder = 19;
-                darkOverlayRenderer.color = new Color(0f, 0f, 0f, 0.5f);
+                darkOverlayRenderer.color = new Color(0.09f, 0.196f, 0.361f, 0.45f); // navy dim (STYLE §6), never black
 
                 float darkSpriteSize = darkOverlayRenderer.sprite.bounds.size.x;
                 float darkScaleX = tileWidth / darkSpriteSize;

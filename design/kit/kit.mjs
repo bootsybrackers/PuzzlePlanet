@@ -9,6 +9,8 @@
 //   inner    optional HTML placed inside the element
 //   slice    9-slice borders in design px, measured from the element's edges
 //            (bake.mjs adds the shadow margins). Omit for a plain (non-sliced) sprite.
+//   out      optional path under Client/Assets: the PNG goes there instead of the kit folder,
+//            with no manifest entry (board obstacles the game loads from Resources).
 
 export const NAVY = '#17325C';
 
@@ -67,6 +69,80 @@ function button(color, size, pressed = false) {
 
 const PRESSABLE = ['green', 'yellow', 'red', 'purple', 'blue'];
 
+// ─── Board obstacles (STYLE §6): chunky 3D cartoon toys, never realistic ───────────────────
+// Padlock with chains crossing behind it in an X, one drawing per state (4, 3, 2, 1 arms of
+// chain left; the padlock is identical in all). 120 design px = 360 px, on transparent.
+const CHAIN_ARMS = { tl: [-1, -1], tr: [1, -1], br: [1, 1], bl: [-1, 1] };
+
+function chainLink(cx, cy, angle, ring) {
+  const t = `translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${angle})`;
+  if (!ring) // edge-on link: a short rounded bar
+    return `<g transform="${t}"><rect x="-11" y="-4" width="22" height="8" rx="4" fill="url(#linkSide)" stroke="${NAVY}" stroke-width="2.4"/>` +
+      `<rect x="-7" y="-2.4" width="12" height="1.6" rx="0.8" fill="#FFFFFF" opacity="0.8"/></g>`;
+  // face-on link: an oval ring, navy on both edges, shaded underneath, a small highlight
+  return `<g transform="${t}">` +
+    `<rect x="-13" y="-8.5" width="26" height="17" rx="8.5" fill="none" stroke="${NAVY}" stroke-width="9"/>` +
+    `<rect x="-13" y="-8.5" width="26" height="17" rx="8.5" fill="none" stroke="#9AACC0" stroke-width="4.6"/>` +
+    `<path d="M-8 -8.5 H8 A8.5 8.5 0 0 1 16.5 0" fill="none" stroke="#C9D3DE" stroke-width="3" stroke-linecap="round" transform="translate(0 0.4)"/>` +
+    `<path d="M-6 -8.6 H2" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/></g>`;
+}
+
+function chainArm([dx, dy]) {
+  const angle = dx * dy > 0 ? 45 : -45;
+  const at = (d) => [60 + dx * d / Math.SQRT2, 62 + dy * d / Math.SQRT2];
+  return [[24, true], [39, false], [54, true]].reverse()
+    .map(([d, ring]) => chainLink(...at(d), angle, ring)).join('');
+}
+
+const PADLOCK = `
+  <ellipse cx="60" cy="93" rx="23" ry="4.5" fill="rgba(23,50,92,0.28)" filter="url(#soft)"/>
+  <path d="M47.5 58 V46 a12.5 12.5 0 0 1 25 0 V58" fill="none" stroke="${NAVY}" stroke-width="13" stroke-linecap="round"/>
+  <path d="M47.5 58 V46 a12.5 12.5 0 0 1 25 0 V58" fill="none" stroke="url(#shackle)" stroke-width="7" stroke-linecap="round"/>
+  <path d="M46 47 a13 13 0 0 1 9 -12" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.7"/>
+  <g clip-path="url(#bodyClip)">
+    <rect x="37" y="53" width="46" height="38" fill="url(#gold)"/>
+    <rect x="37" y="83" width="46" height="8" fill="#D48A00"/>
+    <rect x="37" y="53" width="46" height="2.5" fill="rgba(255,255,255,0.6)"/>
+    <rect x="42" y="57" width="36" height="10" rx="5" fill="url(#gloss)"/>
+  </g>
+  <rect x="37" y="53" width="46" height="38" rx="11" fill="none" stroke="${NAVY}" stroke-width="3.2"/>
+  <circle cx="60" cy="70" r="4.6" fill="${NAVY}"/>
+  <path d="M57.8 72 L56.6 80.5 Q60 82 63.4 80.5 L62.2 72 Z" fill="${NAVY}"/>`;
+
+function padlockChains(arms, out) {
+  const defs = `<defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE98A"/><stop offset="0.55" stop-color="#FFC83D"/><stop offset="1" stop-color="#F2A500"/></linearGradient>
+    <linearGradient id="shackle" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3C2"/><stop offset="1" stop-color="#E8A300"/></linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF" stop-opacity="0.75"/><stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/></linearGradient>
+    <linearGradient id="linkSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DDE5EE"/><stop offset="1" stop-color="#9AACC0"/></linearGradient>
+    <clipPath id="bodyClip"><rect x="37" y="53" width="46" height="38" rx="11"/></clipPath>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.6"/></filter>
+  </defs>`;
+  return {
+    name: out.split('/').pop().replace('.png', ''), w: 120, h: 120, style: '', out,
+    inner: `<svg width="120" height="120" viewBox="0 0 120 120" style="display:block">${defs}` +
+      arms.map((a) => chainArm(CHAIN_ARMS[a])).join('') + PADLOCK + '</svg>',
+  };
+}
+
+// Ice over a frozen tile: a bevelled, glassy slab, at most 75% opaque so the picture shows
+// through; stretched over the tile by IceOverlayController. 96 design px = 288 px.
+const ICE_TILE = {
+  name: 'ice_overlay', w: 96, h: 96, out: 'Resources/Images/Effects/ice_overlay.png',
+  style: 'border-radius:10px;opacity:0.75;' +
+    'background:linear-gradient(160deg,rgba(225,245,255,0.95),rgba(143,216,255,0.8))',
+  shadows: [
+    { inset: true, x: 3, y: 4, blur: 0, color: 'rgba(255,255,255,0.9)' },
+    { inset: true, x: -3, y: -5, blur: 0, color: 'rgba(47,164,231,0.55)' },
+  ],
+  inner: `<div style="position:absolute;left:12%;top:9%;width:46%;height:13%;border-radius:99px;transform:rotate(-12deg);` +
+    `background:linear-gradient(180deg,rgba(255,255,255,0.85),rgba(255,255,255,0))"></div>` +
+    `<svg width="96" height="96" viewBox="0 0 96 96" style="position:absolute;left:0;top:0">` +
+    `<path d="M62 30 L54 46 L60 52 L50 70" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>` +
+    `<path d="M54 46 L44 50" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" opacity="0.8"/>` +
+    `<path d="M20 74 L30 66" fill="none" stroke="#FFFFFF" stroke-width="1.2" stroke-linecap="round" opacity="0.7"/></svg>`,
+};
+
 function tab(color, edge) {
   const c = BUTTON_COLORS[color];
   return {
@@ -107,6 +183,11 @@ function icon(name, viewBox, body, size = 48) {
 }
 
 export const SPRITES = [
+  padlockChains(['tl', 'tr', 'br', 'bl'], 'Resources/Images/chains.png'),
+  padlockChains(['tr', 'br', 'bl'], 'Resources/Images/chains_3.png'),
+  padlockChains(['br', 'bl'], 'Resources/Images/chains_2.png'),
+  padlockChains(['br'], 'Resources/Images/chains_1.png'),
+  ICE_TILE,
   // The game board's well, sunken into the card: only the inner shadow, drawn over the tiles
   // (GameHudBuilder), so the tiles sit pressed into the frame. Transparent in the middle.
   {

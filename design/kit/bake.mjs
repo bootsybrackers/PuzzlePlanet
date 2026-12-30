@@ -18,6 +18,7 @@ const PARALLEL = 6;
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const here = dirname(fileURLToPath(import.meta.url));
 const OUT = resolve(here, '../../Client/Assets/UI/Sprites/Kit');
+const ASSETS = resolve(here, '../../Client/Assets');
 
 if (!existsSync(CHROME)) {
   console.error(`Chrome not found at ${CHROME}. Set CHROME=/path/to/chrome.`);
@@ -82,8 +83,10 @@ async function bake(s) {
   await run([
     '--headless', '--disable-gpu', '--hide-scrollbars', `--user-data-dir=${join(work, 'profile-' + s.name)}`,
     '--default-background-color=00000000', `--force-device-scale-factor=${SCALE}`,
-    `--window-size=${W},${H}`, `--screenshot=${join(OUT, s.name + '.png')}`, `file://${html}`,
+    `--window-size=${W},${H}`, `--screenshot=${s.out ? join(ASSETS, s.out) : join(OUT, s.name + '.png')}`, `file://${html}`,
   ]);
+  // Sprites with `out` are loaded from Resources by the game (board obstacles), not kit sprites.
+  if (s.out) { console.log(`  ${s.name}  ${W}x${H} -> ${W * SCALE}x${H * SCALE}px  (${s.out})`); return; }
   manifest.sprites[s.name] = {
     name: s.name,
     size: { w: s.w, h: s.h },          // element size, design px
