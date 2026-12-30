@@ -67,6 +67,25 @@ function button(color, size, pressed = false) {
 
 const PRESSABLE = ['green', 'yellow', 'red', 'purple', 'blue'];
 
+function tab(color, edge) {
+  const c = BUTTON_COLORS[color];
+  return {
+    name: `tab_${color}`, w: 80, h: 44,
+    style: `border-radius:22px;` +
+      `background:linear-gradient(180deg,${c.grad[0]} 0%,${c.grad[1]} 55%,${c.grad[2]} 100%)`,
+    shadows: [
+      { inset: true, x: 0, y: 2, blur: 0, color: 'rgba(255,255,255,0.55)' },
+      { inset: true, x: 0, y: -5, blur: 0, color: c.inset },
+      { x: 0, y: edge, blur: 0, color: c.edge },
+    ],
+    inner: GLOSS(0.7, '30%', '10%', 3),
+    slice: { l: 22, r: 22, ...vslice(44) },
+  };
+}
+
+// Sunken parts (STYLE §2 Sunken parts): no edge below, a dark inner shadow along the top.
+const SUNKEN = (alpha, y = 3) => ({ inset: true, x: 0, y, blur: 0, color: `rgba(23,50,92,${alpha})` });
+
 // Pill with a navy border (tags, badges, map tabs, "Tap anywhere to start").
 function outlinedPill(name, bg, drop) {
   const shadows = drop ? [{ x: 0, y: 4, blur: 0, color: NAVY }] : [];
@@ -145,13 +164,29 @@ export const SPRITES = [
     slice: { l: 20, r: 20, t: 19, b: 19 },
   },
   outlinedPill('pill_outlined_white_drop', '#FFFFFF', true),
-  outlinedPill('pill_outlined_blue_drop', '#8FD8FF', true),
-  outlinedPill('pill_outlined_purple_drop', '#C3A2FF', true),
   outlinedPill('pill_outlined_white', '#FFFFFF', false),
   outlinedPill('pill_outlined_red', '#FF6F6F', false),
   outlinedPill('pill_outlined_green', '#3DDC6A', false),
   outlinedPill('pill_outlined_yellow', '#FFC83D', false),
-  outlinedPill('pill_outlined_grey', '#C9D3DE', false),
+  // Locked map tabs and the locked booster badge: a sunken grey pill.
+  {
+    name: 'pill_sunken', w: 60, h: 28,
+    style: 'border-radius:14px;background:#C9D3DE',
+    shadows: [SUNKEN(0.25)],
+    slice: { l: 14, r: 14, t: 13, b: 13 },
+  },
+  // Information chips (coins earned, moves to spare, +1000 coins): a white plaque with a navy
+  // outline, never a button body (STYLE §2 height rule).
+  {
+    name: 'plaque_white', w: 80, h: 48,
+    style: `border:3px solid ${NAVY};border-radius:16px;background:linear-gradient(180deg,#FFFFFF,#F2F6FB)`,
+    shadows: [
+      { inset: true, x: 0, y: -3, blur: 0, color: '#DCE4EE' },
+      { x: 0, y: 4, blur: 0, color: NAVY },
+    ],
+    inner: GLOSS(0.5, '35%', '8%', 3),
+    slice: { l: 18, r: 18, ...vslice(48) },
+  },
 
   // Round icon holder on booster buttons (G2).
   {
@@ -213,6 +248,7 @@ export const SPRITES = [
   {
     name: 'reward_locked', w: 62, h: 62,
     style: 'border-radius:50%;border:3px dashed rgba(255,255,255,0.9);background:rgba(23,50,92,0.35)',
+    shadows: [SUNKEN(0.2)],
   },
   // Green check badge on an earned reward (G2a).
   {
@@ -283,6 +319,7 @@ export const SPRITES = [
   ...[['card_dashed_red', '#FF6F6F', '#FFF1EF'], ['card_dashed_grey', '#B9C8D8', '#F3F7FB']].map(([name, line, bg]) => ({
     name, w: 104, h: 96,
     style: `border:3px dashed ${line};border-radius:10px;background:${bg}`,
+    shadows: [SUNKEN(0.08)],
     slice: { l: 14, r: 14, t: 14, b: 14 },
   })),
   ...[['stamp_mini_red', '#FF6F6F'], ['stamp_mini_blue', '#3FB2F0']].map(([name, bg]) => ({
@@ -290,16 +327,9 @@ export const SPRITES = [
     style: `background:${bg};border:2px dashed #FFFFFF`,
     shadows: [{ x: 0, y: 0, blur: 0, spread: 2, color: NAVY }],
   })),
-  // Selected map tab: chunky yellow pill, 44 high.
-  {
-    name: 'tab_yellow', w: 80, h: 44,
-    style: `border:4px solid ${NAVY};border-radius:22px;background:linear-gradient(180deg,#FFE98A 0%,#FFC83D 55%,#F2A500 100%)`,
-    shadows: [
-      { inset: true, x: 0, y: -5, blur: 0, color: '#D48A00' },
-      { x: 0, y: 5, blur: 0, color: NAVY },
-    ],
-    slice: { l: 22, r: 22, ...vslice(44) },
-  },
+  // Map tabs (STYLE §2 Tabs): tappable, so raised style C bodies with no outline. Selected is
+  // yellow with a deeper edge; unlocked tabs alternate blue and purple. Locked: pill_sunken.
+  tab('yellow', 6), tab('blue', 4), tab('purple', 4),
   // Next-map panel: yellow tile with a white rim, and the progress bar.
   {
     name: 'tile_yellow', w: 48, h: 48,
@@ -308,11 +338,13 @@ export const SPRITES = [
   {
     name: 'progress_track', w: 40, h: 16,
     style: 'border:3px solid #FFFFFF;border-radius:999px;background:#2A4A7A',
+    shadows: [{ inset: true, x: 0, y: 3, blur: 0, color: 'rgba(0,0,0,0.35)' }],
     slice: { l: 8, r: 8, ...vslice(16) },
   },
   {
     name: 'progress_fill', w: 20, h: 10,
     style: 'border-radius:999px;background:linear-gradient(180deg,#7CF06A,#3DDC6A 60%,#2BBF55)',
+    inner: GLOSS(0.6, '40%', '6%', 1),
     slice: { l: 5, r: 5, ...vslice(10) },
   },
 
@@ -370,6 +402,7 @@ export const SPRITES = [
   {
     name: 'reward_locked_light', w: 54, h: 54,
     style: 'border-radius:50%;border:3px dashed #9AACC0;background:#EEF3F8',
+    shadows: [SUNKEN(0.2)],
   },
   {
     name: 'rays_gold', w: 98, h: 98,
@@ -379,6 +412,7 @@ export const SPRITES = [
   ...[['bar_grey', '#DCE4EE'], ['bar_green', '#3DDC6A']].map(([name, bg]) => ({
     name, w: 40, h: 8,
     style: `border-radius:999px;border:2px solid ${NAVY};background:${bg}`,
+    shadows: name === 'bar_grey' ? [SUNKEN(0.2, 2)] : [],
     slice: { l: 4, r: 4, t: 3, b: 3 },
   })),
   // Coin with a navy rim (coins chip, G3).

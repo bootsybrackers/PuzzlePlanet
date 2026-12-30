@@ -29,7 +29,7 @@ namespace PuzzleParty.EditorTools.UIKit
 
         private static readonly string[] ButtonColors = { "green", "yellow", "red", "purple", "blue" };
         private static readonly string[] OutlinedPills =
-            { "white_drop", "blue_drop", "purple_drop", "white", "red", "green", "yellow", "grey" };
+            { "white_drop", "white", "red", "green", "yellow" };
 
         [MenuItem("PuzzleParty/UI Kit/Build All")]
         public static void BuildAllMenu()
@@ -110,6 +110,21 @@ namespace PuzzleParty.EditorTools.UIKit
             // Red count badge (G1 postcard badge, booster counts later on).
             KitFactory.SavePrefab(KitFactory.Pill(null, "pill_outlined_red", 28, "1", KitFont.FredokaBold, 13,
                 Color.white, 6, 6, minWidth: 28).gameObject, "Badge_Count");
+
+            // Map tabs: raised, outline-free, with button labels (STYLE §2 Tabs).
+            foreach (string color in new[] { "yellow", "blue", "purple" })
+            {
+                RectTransform tab = KitFactory.Pill(null, $"tab_{color}", 38, null, KitFont.FredokaBold, 13,
+                    Color.white, 13, 13);
+                KitFactory.ButtonText(tab, "Map", KitFont.FredokaBold, 13, color);
+                KitFactory.SavePrefab(tab.gameObject, $"Tab_{Cap(color)}");
+            }
+            // Sunken grey pill: locked tabs and badges.
+            KitFactory.SavePrefab(KitFactory.Pill(null, "pill_sunken", 28, "Locked", KitFont.FredokaBold, 13,
+                UIColors.Hex("4A5A70"), 12, 12).gameObject, "Pill_Sunken");
+            // Information chip: a white outlined plaque.
+            KitFactory.SavePrefab(KitFactory.Pill(null, "plaque_white", 48, "+120", KitFont.FredokaBold, 22,
+                UIColors.Navy, 18, 18).gameObject, "Plaque_White");
 
             RectTransform card = KitFactory.Rect("Card_White", null, 300, 200);
             KitFactory.KitImage(card, "card_white");
@@ -231,13 +246,13 @@ namespace PuzzleParty.EditorTools.UIKit
             // 6-7. Outlined pills and badges.
             row = Row(safe, 28);
             SetLabel(Instance("Pill_Outlined_WhiteDrop", row), "Tap anywhere to start");
-            SetLabel(Instance("Pill_Outlined_BlueDrop", row), "Map 1");
-            SetLabel(Instance("Pill_Outlined_PurpleDrop", row), "Map 2");
+            SetLabel(Instance("Tab_Blue", row), "Map 1");
+            SetLabel(Instance("Tab_Purple", row), "Map 2");
             row = Row(safe, 28);
             SetLabel(Instance("Pill_Outlined_Red", row), "2 / 3");
             SetLabel(Instance("Pill_Outlined_Green", row), "+20");
             SetLabel(Instance("Pill_Outlined_Yellow", row), "18h");
-            SetLabel(Instance("Pill_Outlined_Grey", row), "Map 4");
+            SetLabel(Instance("Pill_Sunken", row), "Map 4");
             SetLabel(Instance("Pill_White_Small", row), "Level 27");
             SetLabel(Instance("Badge_Count", row), "3");
 
@@ -360,6 +375,17 @@ namespace PuzzleParty.EditorTools.UIKit
             var scaler = canvas.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ConstantPixelSize;
             scaler.scaleFactor = PreviewScale;
+
+            // The preview is the full artboard. In an open editor Screen.safeArea comes from the
+            // Game view or Device Simulator, so SafeArea would squeeze the render: turn it off.
+            foreach (var safeArea in canvas.GetComponentsInChildren<SafeArea>(true))
+            {
+                safeArea.enabled = false;
+                var rt = (RectTransform)safeArea.transform;
+                rt.anchorMin = Vector2.zero;
+                rt.anchorMax = Vector2.one;
+                rt.offsetMin = rt.offsetMax = Vector2.zero;
+            }
             RefreshLayout(canvas);
             return cam;
         }

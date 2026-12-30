@@ -27,7 +27,8 @@ namespace PuzzleParty.UI.Collection
             public GameObject unlockedBody;  // margins differ, so they can't share one
             public GameObject lockedBody;
             public LayoutElement size;
-            public TMP_Text label;          // Fredoka, unselected
+            public TMP_Text label;          // Fredoka button label, unlocked
+            public TMP_Text lockedLabel;    // Fredoka grey, locked
             public TMP_Text selectedLabel;  // Luckiest Guy, selected
             public GameObject lockIcon;
         }
@@ -78,7 +79,6 @@ namespace PuzzleParty.UI.Collection
         private Action onPlay;
         private readonly Dictionary<int, Level> loaded = new Dictionary<int, Level>();
 
-        private static readonly Color LockedText = UIColors.Hex("4A5A70");
 
         public void Open(IMapService maps, IPostcardService postcards, ILevelService levels, int lastBeatenLevel, Action play)
         {
@@ -173,10 +173,10 @@ namespace PuzzleParty.UI.Collection
                 tab.lockedBody.SetActive(!unlocked);
                 tab.size.preferredHeight = isSelected ? 44 : 38;
                 tab.selectedLabel.gameObject.SetActive(isSelected);
-                tab.label.gameObject.SetActive(!isSelected);
+                tab.label.gameObject.SetActive(!isSelected && unlocked);
+                tab.lockedLabel.gameObject.SetActive(!isSelected && !unlocked);
                 tab.selectedLabel.text = map.name;
-                tab.label.text = $"Map {map.id}";
-                tab.label.color = unlocked ? UIColors.Navy : LockedText;
+                tab.label.text = tab.lockedLabel.text = $"Map {map.id}";
                 tab.lockIcon.SetActive(!unlocked);
                 tab.button.interactable = unlocked && !isSelected;
                 tab.button.onClick.RemoveAllListeners();

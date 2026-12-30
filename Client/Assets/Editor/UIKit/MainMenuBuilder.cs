@@ -438,7 +438,9 @@ namespace PuzzleParty.EditorTools.UIKit
             layout.childControlWidth = layout.childControlHeight = true;
             layout.childForceExpandWidth = layout.childForceExpandHeight = false;
 
-            string[] unlockedSprites = { "pill_outlined_blue_drop", "pill_outlined_purple_drop" };
+            // Tabs follow the height rule: raised, outline-free bodies (selected yellow, unlocked
+            // blue / purple alternately) with button labels; locked tabs are a sunken grey pill.
+            string[] unlockedColors = { "blue", "purple" };
             int count = new MapService().GetAllMaps().Length;
             SerializedProperty tabs = so.FindProperty("tabs");
             tabs.arraySize = count;
@@ -459,12 +461,14 @@ namespace PuzzleParty.EditorTools.UIKit
                 tabLayout.childForceExpandWidth = tabLayout.childForceExpandHeight = false;
                 tab.gameObject.AddComponent<ContentSizeFitter>().horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
 
+                string unlockedColor = unlockedColors[i % unlockedColors.Length];
                 GameObject selected = KitFactory.KitImage(tab, "tab_yellow", "SelectedBody").gameObject;
-                GameObject unlocked = KitFactory.KitImage(tab, unlockedSprites[i % unlockedSprites.Length], "UnlockedBody").gameObject;
-                GameObject locked = KitFactory.KitImage(tab, "pill_outlined_grey", "LockedBody").gameObject;
+                GameObject unlocked = KitFactory.KitImage(tab, $"tab_{unlockedColor}", "UnlockedBody").gameObject;
+                GameObject locked = KitFactory.KitImage(tab, "pill_sunken", "LockedBody").gameObject;
                 Image lockIcon = KitFactory.Icon(tab, "icon_lock", 14, LockedTab);
-                TextMeshProUGUI label = KitFactory.Text(tab, $"Map {i + 1}", KitFont.FredokaBold, 13, UIColors.Navy, name: "Label");
-                TextMeshProUGUI selectedLabel = KitFactory.Text(tab, "South America", KitFont.LuckiestGuy, 13, Color.white, KitStroke.Stroke, name: "SelectedLabel");
+                TextMeshProUGUI label = KitFactory.ButtonText(tab, $"Map {i + 1}", KitFont.FredokaBold, 13, unlockedColor, "Label");
+                TextMeshProUGUI lockedLabel = KitFactory.Text(tab, $"Map {i + 1}", KitFont.FredokaBold, 13, LockedTab, name: "LockedLabel");
+                TextMeshProUGUI selectedLabel = KitFactory.ButtonText(tab, "South America", KitFont.LuckiestGuy, 13, "yellow", "SelectedLabel");
 
                 SerializedProperty p = tabs.GetArrayElementAtIndex(i);
                 p.FindPropertyRelative("button").objectReferenceValue = button;
@@ -473,6 +477,7 @@ namespace PuzzleParty.EditorTools.UIKit
                 p.FindPropertyRelative("lockedBody").objectReferenceValue = locked;
                 p.FindPropertyRelative("size").objectReferenceValue = size;
                 p.FindPropertyRelative("label").objectReferenceValue = label;
+                p.FindPropertyRelative("lockedLabel").objectReferenceValue = lockedLabel;
                 p.FindPropertyRelative("selectedLabel").objectReferenceValue = selectedLabel;
                 p.FindPropertyRelative("lockIcon").objectReferenceValue = lockIcon.gameObject;
             }
@@ -716,16 +721,16 @@ namespace PuzzleParty.EditorTools.UIKit
             // full-width holder, as the card's layout stretches its children).
             RectTransform holder = KitFactory.Rect("CoinsChipHolder", card);
             holder.gameObject.AddComponent<LayoutElement>().preferredHeight = 54;
-            RectTransform chip = KitFactory.Rect("CoinsChip", holder, 210, 54);
-            KitFactory.KitImage(chip, "btn_medium_yellow");
+            RectTransform chip = KitFactory.Rect("CoinsChip", holder, 210, 48);
+            KitFactory.KitImage(chip, "plaque_white");
             var row = chip.gameObject.AddComponent<HorizontalLayoutGroup>();
             row.spacing = 8;
-            row.padding = new RectOffset(0, 0, 0, 4);
+            row.padding = new RectOffset(0, 0, 0, 2);
             row.childAlignment = TextAnchor.MiddleCenter;
             row.childControlWidth = row.childControlHeight = true;
             row.childForceExpandWidth = row.childForceExpandHeight = false;
             KitFactory.Icon(chip, "coin_outlined", 28);
-            TextMeshProUGUI coins = KitFactory.ButtonText(chip, "+0 coins", KitFont.LuckiestGuy, 24, "yellow", "CoinCounterText");
+            TextMeshProUGUI coins = KitFactory.Text(chip, "+0 coins", KitFont.FredokaBold, 22, UIColors.Navy, name: "CoinCounterText");
 
             Button next = CardButton(card, "green", "Next map", "NextMapButton");
             overlay.gameObject.SetActive(false);

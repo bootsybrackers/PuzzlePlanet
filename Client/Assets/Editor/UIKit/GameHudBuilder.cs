@@ -322,7 +322,7 @@ namespace PuzzleParty.EditorTools.UIKit
             RectTransform badge = KitFactory.Rect("LockBadge", button.transform, 28, 28);
             badge.anchorMin = badge.anchorMax = new Vector2(1, 1);
             badge.anchoredPosition = new Vector2(-6, -4);
-            KitFactory.KitImage(badge, "pill_outlined_grey");
+            KitFactory.KitImage(badge, "pill_sunken");
             KitFactory.Icon(badge, "icon_lock", 14, UIColors.Hex("4A5A70"));
             badge.gameObject.SetActive(false);
 
@@ -596,6 +596,14 @@ namespace PuzzleParty.EditorTools.UIKit
             {
                 var overlay = Object.FindFirstObjectByType<GameEndOverlayController>(FindObjectsInactive.Include);
                 Canvas overlayCanvas = overlay.GetComponentInParent<Canvas>(true);
+                foreach (var safeArea in overlayCanvas.GetComponentsInChildren<SafeArea>(true))
+                {
+                    safeArea.enabled = false; // the full artboard, as in UIKitBuilder.PreparePreview
+                    var safeRect = (RectTransform)safeArea.transform;
+                    safeRect.anchorMin = Vector2.zero;
+                    safeRect.anchorMax = Vector2.one;
+                    safeRect.offsetMin = safeRect.offsetMax = Vector2.zero;
+                }
                 overlayCanvas.renderMode = RenderMode.ScreenSpaceCamera; // overlay canvases aren't in camera renders
                 overlayCanvas.worldCamera = cam;
                 overlayCanvas.planeDistance = 50;

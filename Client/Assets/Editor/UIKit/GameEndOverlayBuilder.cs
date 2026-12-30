@@ -375,27 +375,28 @@ namespace PuzzleParty.EditorTools.UIKit
         private static void BuildChips(Transform content, Action<string, Object> set)
         {
             RectTransform chips = KitFactory.Rect("Chips", content);
-            KitFactory.TopStretch(chips, 22, 54, 22, 646);
+            KitFactory.TopStretch(chips, 22, 48, 22, 646);
             set("chips", chips);
 
-            RectTransform coins = Chip(chips, "CoinsChip", "btn_medium_yellow", 0f, 0.5f, -6);
+            // Information, not buttons: white outlined plaques (STYLE §2 height rule).
+            RectTransform coins = Chip(chips, "CoinsChip", "plaque_white", 0f, 0.5f, -6);
             var coinsRow = coins.gameObject.AddComponent<HorizontalLayoutGroup>();
             coinsRow.spacing = 8;
             coinsRow.childAlignment = TextAnchor.MiddleCenter;
-            coinsRow.padding = new RectOffset(0, 0, 0, 4);
+            coinsRow.padding = new RectOffset(0, 0, 0, 2);
             coinsRow.childControlWidth = coinsRow.childControlHeight = true;
             coinsRow.childForceExpandWidth = coinsRow.childForceExpandHeight = false;
             KitFactory.Icon(coins, "coin_outlined", 28);
-            set("coinsText", KitFactory.ButtonText(coins, "+120", KitFont.LuckiestGuy, 24, "yellow", "Coins"));
+            set("coinsText", KitFactory.Text(coins, "+120", KitFont.FredokaBold, 24, UIColors.Navy, name: "Coins"));
 
-            RectTransform moves = Chip(chips, "MovesChip", "btn_medium_blue", 0.5f, 1f, 6);
-            TextMeshProUGUI value = KitFactory.ButtonText(moves, "18", KitFont.LuckiestGuy, 22, "blue", "MovesLeft");
+            RectTransform moves = Chip(chips, "MovesChip", "plaque_white", 0.5f, 1f, 6);
+            TextMeshProUGUI value = KitFactory.Text(moves, "18", KitFont.FredokaBold, 22, UIColors.Navy, name: "MovesLeft");
             value.rectTransform.sizeDelta = new Vector2(120, 24);
-            value.rectTransform.anchoredPosition = new Vector2(0, 8);
+            value.rectTransform.anchoredPosition = new Vector2(0, 7);
             set("movesLeftText", value);
-            TextMeshProUGUI label = KitFactory.ButtonText(moves, "moves to spare", KitFont.FredokaBold, 11, "blue");
+            TextMeshProUGUI label = KitFactory.Text(moves, "moves to spare", KitFont.FredokaBold, 11, UIColors.Hex("4A5A70"));
             label.rectTransform.sizeDelta = new Vector2(140, 14);
-            label.rectTransform.anchoredPosition = new Vector2(0, -11);
+            label.rectTransform.anchoredPosition = new Vector2(0, -10);
         }
 
         private static RectTransform Chip(Transform parent, string name, string sprite, float from, float to, float inset)
